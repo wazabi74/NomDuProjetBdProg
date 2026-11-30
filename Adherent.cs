@@ -11,15 +11,24 @@ namespace NomDuProjetBdProg
 {
     class Adherent {
         public int Id_ad { get; set; }
-        public string Nom { get; set; } required
-        public string Prenom { get; set; } required
-        public string Adresse { get; set; } required
-        public DateTime DateNaissance { get; set; } required
-        public int Age { get; set; }
+        public string Numero_id { get; set; }
+        public required string Nom { get; set; } 
+        public required string Prenom { get; set; } 
+        public required string Adresse { get; set; } 
+        public required DateTime DateNaissance { get; set; } 
+        public int Age { get {
+                int age = DateTime.Now.Year - DateNaissance.Year;
+                if (DateTime.Now < DateNaissance.AddYears(age))
+                {
+                    age--;
+                }
+                return age;
+            }
+        }
 
         public override string ToString()
         {
-            return $"ID : {Id_ad}, Nom : {Nom}, Prenom : {Prenom}, Adresse : {Adresse}, Date de naissance : {DateNaissance.ToString("F")}, Age : {Age} ";
+            return $"ID : {Id_ad}, Numéro d'identité : {Numero_id}, Nom : {Nom}, Prenom : {Prenom}, Adresse : {Adresse}, Date de naissance : {DateNaissance.ToString("F")}, Age : {Age} ";
         }
     }
 }

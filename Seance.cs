@@ -8,5 +8,16 @@ namespace NomDuProjetBdProg
 {
     class Seance
     {
+        public int Id_se { get; set; }
+        public int Id_activity { get; set; }
+        public string Lieu { get; set; }
+        public required DateTime Datetime_start { get; set; }
+        public required DateTime Datetime_end { get; set; }
+        public int Capacite { get; set; }
+        public override string ToString()
+        {
+            return $"ID : {Id_se}, ID Activity : {Id_activity}, Lieu : {Lieu}, Date et heure de début : {Datetime_start.ToString("F")}, Date et heure de fin : {Datetime_end.ToString("F")}, Capacité : {Capacite} ";
+        }
+
     }
 }
