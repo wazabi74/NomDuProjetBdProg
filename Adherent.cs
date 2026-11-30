@@ -19,7 +19,7 @@ namespace NomDuProjetBdProg
 
         public override string ToString()
         {
-            return $"ID : {Id_ad}, Non : {Nom}, Prenom : {Prenom}, Adresse : {Adresse}, Date de naissance : {DateNaissance.ToString("F")}, Age : {Age} ";
+            return $"ID : {Id_ad}, Nom : {Nom}, Prenom : {Prenom}, Adresse : {Adresse}, Date de naissance : {DateNaissance.ToString("F")}, Age : {Age} ";
         }
     }
 }

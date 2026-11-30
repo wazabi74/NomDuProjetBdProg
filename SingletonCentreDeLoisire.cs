@@ -18,10 +18,11 @@ namespace NomDuProjetBdProg
         //connection BD
         string connectionString;
 
-        //observable connection sur Activite, Adherent, Seance, AppreciationSeance
-        ObservableCollection<AppreciationSeance> listeAppreciationSeances;
+        //observable connection sur Activite, TypeActivite, Adherent, Seance, Appreciation
+        ObservableCollection<Appreciation> listeAppreciation;
         ObservableCollection<Seance> listeSeances;
         ObservableCollection<Activite> listeActivites;
+        ObservableCollection<TypeActivite> listeTypeActivites;
         ObservableCollection<Adherent> listeAdherents;
 
         static SingletonCentreDeLoisire instance = null;
@@ -29,9 +30,10 @@ namespace NomDuProjetBdProg
         private SingletonCentreDeLoisire()
         {
             connectionString = "Server=cours.cegep3r.info;Database=a2026_420345ri_gr2_6297525-xabi-chevalier;Uid=6297525;Pwd=6297525;";
-            listeAppreciationSeances = new ObservableCollection<AppreciationSeance>();
+            listeAppreciation = new ObservableCollection<Appreciation>();
             listeSeances = new ObservableCollection<Seance>();
             listeActivites = new ObservableCollection<Activite>();
+            listeTypeActivites = new ObservableCollection<TypeActivite>();
             listeAdherents = new ObservableCollection<Adherent>();
         }
 
@@ -42,9 +44,10 @@ namespace NomDuProjetBdProg
             return instance;
         }
 
-        //Propriété qui retourne la liste des Activites, Adherents, Seances, AppreciationSeances
-        public ObservableCollection<AppreciationSeance> ListeAppreciationSeances => listeAppreciationSeances;
+        //Propriété qui retourne la liste des Activites, Adherents, Seances, Appreciation
+        public ObservableCollection<Appreciation> ListeAppreciation => listeAppreciation;
         public ObservableCollection<Seance> ListeSeances => listeSeances;
+        public ObservableCollection<TypeActivite> ListeTypeActivites => listeTypeActivites;
         public ObservableCollection<Activite> ListeActivites => listeActivites;
         public ObservableCollection<Adherent> ListeAdherents => listeAdherents;
 
@@ -70,6 +73,29 @@ namespace NomDuProjetBdProg
             foreach (Activite activite in tempListe)
             {
                 listeActivites.Add(activite);
+            }
+        }
+
+        //charge la liste avec tous les TypeActivites
+        public async Task chargerTypeActivites()
+        {
+            List<TypeActivite> tempListe = new List<TypeActivite>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "Select * from TypeActivite";
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                string nom = r.GetString("nom");
+                TypeActivite typeActivite = new TypeActivite { Nom = nom};
+                tempListe.Add(typeActivite);
+            }
+            listeActivites.Clear();
+            foreach (TypeActivite typeActivite in tempListe)
+            {
+                listeTypeActivites.Add(typeActivite);
             }
         }
 
@@ -113,10 +139,10 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                int id_se = r.GetInt32("id");
+                int id_se = r.GetInt32("id_se");
                 string title = r.GetString("titre");
                 DateTime date = r.GetDateTime("date");
-                Seance evenement = new Seance { Id_se = id_se, Titre = title, Date = date };
+                Seance evenement = new Seance { Id_se = id_se, };
                 tempListe.Add(evenement);
             }
             listeSeances.Clear();
