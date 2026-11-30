@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace NomDuProjetBdProg
 {
-    class AppreciationSeance
+    class Appreciation
     {
     }
 }
