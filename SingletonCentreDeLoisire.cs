@@ -18,8 +18,8 @@ namespace NomDuProjetBdProg
         //connection BD
         string connectionString;
 
-        //observable connection sur Activite, TypeActivite, Adherent, Seance, Appreciation
-        ObservableCollection<Participation> listeAppreciations;
+        //observable connection sur Activite, TypeActivite, Adherent, Seance, Participation
+        ObservableCollection<Participation> listeParticipations;
         ObservableCollection<Seance> listeSeances;
         ObservableCollection<Activite> listeActivites;
         ObservableCollection<TypeActivite> listeTypeActivites;
@@ -29,8 +29,8 @@ namespace NomDuProjetBdProg
 
         private SingletonCentreDeLoisire()
         {
-            connectionString = "Server=cours.cegep3r.info;Database=a2026_420345ri_gr2_6297525-xabi-chevalier;Uid=6297525;Pwd=6297525;";
-            listeAppreciations = new ObservableCollection<Participation>();
+            connectionString = "Server=cours.cegep3r.info;Database=a2026_420335-345ri_eq13;Uid=6297525;Pwd=6297525;";
+            listeParticipations = new ObservableCollection<Participation>();
             listeSeances = new ObservableCollection<Seance>();
             listeActivites = new ObservableCollection<Activite>();
             listeTypeActivites = new ObservableCollection<TypeActivite>();
@@ -44,8 +44,8 @@ namespace NomDuProjetBdProg
             return instance;
         }
 
-        //Propriété qui retourne la liste des TypeActivites, Activites, Adherents, Seances, Appreciation
-        public ObservableCollection<Participation> ListeAppreciations => listeAppreciations;
+        //Propriété qui retourne la liste des TypeActivites, Activites, Adherents, Seances, Participation
+        public ObservableCollection<Participation> ListeParticipations => listeParticipations;
         public ObservableCollection<Seance> ListeSeances => listeSeances;
         public ObservableCollection<TypeActivite> ListeTypeActivites => listeTypeActivites;
         public ObservableCollection<Activite> ListeActivites => listeActivites;
@@ -122,8 +122,7 @@ namespace NomDuProjetBdProg
                 string prenom = r.GetString("prenom");
                 string adresse = r.GetString("adresse");
                 DateTime dateNaissance = r.GetDateTime("dateNaissance");
-                int age = r.GetInt32("age");
-                Adherent adherent = new Adherent { Id_ad = id_ad, Numero_id = numero_id, Nom = nom, Prenom = prenom, Adresse = adresse, DateNaissance = dateNaissance, Age = age };
+                Adherent adherent = new Adherent { Id_ad = id_ad, Numero_id = numero_id, Nom = nom, Prenom = prenom, Adresse = adresse, DateNaissance = dateNaissance };
                 tempListe.Add(adherent);
             }
             listeAdherents.Clear();
@@ -162,13 +161,13 @@ namespace NomDuProjetBdProg
         }
 
         //charge la liste avec tous les Appreciation
-        public async Task chargerAppreciationSeances()
+        public async Task chargerParticipations()
         {
             List<Participation> tempListe = new List<Participation>();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "Select * from Appreciation";
+            commande.CommandText = "Select * from Participation";
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
@@ -181,10 +180,10 @@ namespace NomDuProjetBdProg
                 Participation participation = new Participation { Id_pa = id_pa, Id_seance = id_seance, Id_adherent = id_adherent, Appreciation = appreciation, Commentaire = commentaire};
                 tempListe.Add(participation);
             }
-            listeAppreciations.Clear();
+            listeParticipations.Clear();
             foreach (Participation participation in tempListe)
             {
-                listeAppreciations.Add(participation);
+                listeParticipations.Add(participation);
             }
         }
         //=========================================================================================
@@ -252,7 +251,7 @@ namespace NomDuProjetBdProg
         //=========================================================================================
         //=========================================================================================
         //=========================================================================================
-        //ajoute un TypeActivites dans la liste
+        //ajoute un TypeActivite dans la liste
         public async Task ajouterTypeActivite(string Nom)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -269,7 +268,7 @@ namespace NomDuProjetBdProg
             }
         }
 
-        //ajoute une Activites dans la liste
+        //ajoute une Activite dans la liste
         public async Task ajouterActivite(string Nom, string Details, TypeActivite Type, decimal Cout_organisation_client, decimal Prix_vente_participation, int Capacite_par_defaut, string Lieu_par_defaut)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -293,7 +292,7 @@ namespace NomDuProjetBdProg
             }
         }
 
-        //ajoute un Adherents dans la liste
+        //ajoute un Adherent dans la liste
         public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -315,7 +314,7 @@ namespace NomDuProjetBdProg
             }
         }
 
-        //ajoute une Seances dans la liste
+        //ajoute une Seance dans la liste
         public async Task ajouterSeance(int  Id_activity, string Lieu, DateTime Datetime_start, DateTime Datetime_end, int Capacite)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -337,22 +336,24 @@ namespace NomDuProjetBdProg
             }
         }
 
-        //ajoute une Appreciation dans la liste
-        public async Task ajouterEvenement(string title, DateTime date)
+        //ajoute une Participation dans la liste
+        public async Task ajouterParticipation(int Id_seance, int Id_adherent, Int16 Appreciation, string Commentaire)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "insert into evenement(id, titre, dateEvenement) values(null, @title, @date) ";
-            commande.Parameters.AddWithValue("@title", title);
-            commande.Parameters.AddWithValue("@date", date);
+            commande.CommandText = "insert into Participation(id_pa, id_seance, id_adherent, appreciation, commentaire) values(null, @id_seance, @id_adherent, @appreciation, @commentaire)";
+            commande.Parameters.AddWithValue("@id_seance", Id_seance);
+            commande.Parameters.AddWithValue("@id_adherent", Id_adherent);
+            commande.Parameters.AddWithValue("@appreciation", Appreciation);
+            commande.Parameters.AddWithValue("@commentaire", Commentaire);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                int id = Convert.ToInt32(commande.LastInsertedId);
-                Evenement evenement = new Evenement { Id = id, Titre = title, Date = date };
-                listeEvenements.Add(evenement);
+                int Id_pa = Convert.ToInt32(commande.LastInsertedId);
+                Participation participation = new Participation { Id_pa = Id_pa, Id_seance = Id_seance, Id_adherent = Id_adherent, Appreciation = Appreciation, Commentaire = Commentaire, };
+                listeParticipations.Add(participation);
             }
         }
 
@@ -361,7 +362,57 @@ namespace NomDuProjetBdProg
         //=========================================================================================
         //=========================================================================================
         //=========================================================================================
-        //modifie un TypeActivites, Activites, Adherents, Seances, Appreciation dans la liste
+        //modifie un TypeActivite dans la liste
+        public async Task modifierTypeActivites(string Nom)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update TypeActivite set nom=@nom where nom = @nom";
+            commande.Parameters.AddWithValue("@nom", Nom);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                TypeActivite typeActivite = listeTypeActivites.FirstOrDefault(e => e.Nom == Nom);
+                if (typeActivite != null)
+                {
+                    int index = listeTypeActivites.IndexOf(typeActivite);
+                    listeTypeActivites[index] = new TypeActivite { Nom = Nom };
+                }
+            }
+        }
+
+        //modifie un Activite dans la liste
+        public async Task modifierActivite(Activite activite)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update Activite set ... where id = @id";
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
+
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Activite nouvActivite = listeActivites.FirstOrDefault(e => e.Id_ac == activite.Id_ac);
+                if (nouvActivite != null)
+                {
+                    int index = listeActivites.IndexOf(nouvActivite);
+                    listeActivites[index] = new Activite { Id_ac = activite.Id_ac };
+                }
+            }
+        }
+
+        //modifie un Adherents dans la liste
         public async Task modifierEvenement(int id, string title, DateTime date)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -384,6 +435,74 @@ namespace NomDuProjetBdProg
             }
         }
 
+        //modifie un Seances dans la liste
+        public async Task modifierEvenement(int id, string title, DateTime date)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
+            commande.Parameters.AddWithValue("@id", id);
+            commande.Parameters.AddWithValue("@title", title);
+            commande.Parameters.AddWithValue("@date", date);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
+                if (evenement != null)
+                {
+                    int index = listeEvenements.IndexOf(evenement);
+                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                }
+            }
+        }
+
+        //modifie un Appreciation dans la liste
+        public async Task modifierEvenement(int id, string title, DateTime date)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
+            commande.Parameters.AddWithValue("@id", id);
+            commande.Parameters.AddWithValue("@title", title);
+            commande.Parameters.AddWithValue("@date", date);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
+                if (evenement != null)
+                {
+                    int index = listeEvenements.IndexOf(evenement);
+                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                }
+            }
+        }
+
+        //modifie un TypeActivites, Activites, Adherents, Seances, Appreciation dans la liste
+        public async Task modifierEvenement(int id, string title, DateTime date)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
+            commande.Parameters.AddWithValue("@id", id);
+            commande.Parameters.AddWithValue("@title", title);
+            commande.Parameters.AddWithValue("@date", date);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
+                if (evenement != null)
+                {
+                    int index = listeEvenements.IndexOf(evenement);
+                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                }
+            }
+        }
         //=========================================================================================
         //=========================================================================================
         //=========================================================================================
