@@ -23,12 +23,12 @@
             <MenuBarItem Title="Gestion du parc">
                 <MenuFlyoutItem
                     x:Name="PageConnection"
-                    Click="AfficherMenuItem_Click"
+                    Click="PageConnection_Click"
                     Text="Afficher" />
                 <MenuFlyoutItem
-                    x:Name="PageAjout"
-                    Click="PageAjout_Click"
-                    Text="Ajouter" />
+                    x:Name="PageSeance"
+                    Click="PageSeance_Click"
+                    Text="Gérer les séances" />
 
                 <MenuFlyoutSeparator />
 
@@ -83,10 +83,7 @@
 
                 <MenuFlyoutSeparator />
 
-                <MenuFlyoutItem
-                    x:Name="PageSeance"
-                    Click="PageSeance_Click"
-                    Text="Gérer les séances" />
+                
                 <MenuFlyoutItem
                     x:Name="PageAjoutSeance"
                     Click="PageAjoutSeance_Click"
