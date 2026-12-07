@@ -300,12 +300,13 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "insert into Adherent(id_ad, numero_id, nom, prenom, adresse, dateNaissance ) values(null, @numero_id, @nom, @prenom, @adresse, @dateNaissance) ";
+            commande.CommandText = "insert into Adherent(id_ad, numero_id, nom, prenom, adresse, dateNaissance, admin) values(null, @numero_id, @nom, @prenom, @adresse, @dateNaissance, @admin)";
             commande.Parameters.AddWithValue("@numero_id", Numero_id);
             commande.Parameters.AddWithValue("@nom", Nom);
             commande.Parameters.AddWithValue("@prenom", Prenom);
             commande.Parameters.AddWithValue("@adresse", Adresse);
             commande.Parameters.AddWithValue("@dateNaissance", DateNaissance);
+            commande.Parameters.AddWithValue("@admin", false);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
