@@ -14,13 +14,18 @@ namespace NomDuProjetBdProg
         public string Nom { get; set; }
         public string Details { get; set; }
         public TypeActivite Type { get; set; }
-        public decimal Cout_organisation_client {
-            get => Cout_organisation_client;
-            set => Cout_organisation_client = Math.Clamp(value, -9999.99m, 9999.99m);
+        private decimal coutOrganisationClient;
+        private decimal prixVenteParticipation;
+        public decimal Cout_organisation_client
+        {
+            get => coutOrganisationClient;
+            set => coutOrganisationClient = Math.Clamp(value, -9999.99m, 9999.99m);
         }
-        public decimal Prix_vente_participation {
-            get => Prix_vente_participation;
-            set => Prix_vente_participation = Math.Clamp(value, -9999.99m, 9999.99m);
+
+        public decimal Prix_vente_participation
+        {
+            get => prixVenteParticipation;
+            set => prixVenteParticipation = Math.Clamp(value, -9999.99m, 9999.99m);
         }
         public int Capacite_par_defaut { get; set; }
         public string Lieu_par_defaut { get; set; }

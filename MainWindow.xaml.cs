@@ -55,22 +55,34 @@ namespace NomDuProjetBdProg
         //Activitées
         private void PageDetailsActivite_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(DetailsActiviteePage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(DetailsActiviteePage));
+            }
         }
 
         private void PageModifieActivite_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ModifierActiviteePage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(ModifierActiviteePage));
+            }
         }
 
         private void PageAjoutActivite_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(AjoutActiviteePage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(AjoutActiviteePage));
+            }
         }
 
         private void PageActivite_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ActiviteesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPage));
+            }
         }
 
         //Séances

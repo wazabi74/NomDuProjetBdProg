@@ -108,7 +108,7 @@ namespace NomDuProjetBdProg
                 TypeActivite typeActivite = new TypeActivite { Nom = nom};
                 tempListe.Add(typeActivite);
             }
-            listeActivites.Clear();
+            listeTypeActivites.Clear();
             foreach (TypeActivite typeActivite in tempListe)
             {
                 listeTypeActivites.Add(typeActivite);
