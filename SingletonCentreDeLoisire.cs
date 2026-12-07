@@ -300,12 +300,13 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "insert into Adherent(id_ad, numero_id, nom, prenom, adresse, dateNaissance ) values(null, @numero_id, @nom, @prenom, @adresse, @dateNaissance) ";
+            commande.CommandText = "insert into Adherent(id_ad, numero_id, nom, prenom, adresse, dateNaissance, admin) values(null, @numero_id, @nom, @prenom, @adresse, @dateNaissance, @admin)";
             commande.Parameters.AddWithValue("@numero_id", Numero_id);
             commande.Parameters.AddWithValue("@nom", Nom);
             commande.Parameters.AddWithValue("@prenom", Prenom);
             commande.Parameters.AddWithValue("@adresse", Adresse);
             commande.Parameters.AddWithValue("@dateNaissance", DateNaissance);
+            commande.Parameters.AddWithValue("@admin", false);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
@@ -412,14 +413,13 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update Adherent set nom = @nom, prenom = @prenom, adresse = @adresse, dateNaissance = @dateNaissance, numero_id = @numero_id, age = @age where id_ad = @id_ad";
+            commande.CommandText = "update Adherent set nom = @nom, prenom = @prenom, adresse = @adresse, dateNaissance = @dateNaissance, numero_id = @numero_id where id_ad = @id_ad";
             commande.Parameters.AddWithValue("@id_ad", newAdherent.Id_ad);
             commande.Parameters.AddWithValue("@nom", newAdherent.Nom);
             commande.Parameters.AddWithValue("@prenom", newAdherent.Prenom);
             commande.Parameters.AddWithValue("@adresse", newAdherent.Adresse);
             commande.Parameters.AddWithValue("@dateNaissance", newAdherent.DateNaissance);
             commande.Parameters.AddWithValue("@numero_id", newAdherent.Numero_id);
-            commande.Parameters.AddWithValue("@age", newAdherent.Age);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
@@ -429,6 +429,27 @@ namespace NomDuProjetBdProg
                 {
                     int index = listeAdherents.IndexOf(changeAdherent);
                     listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id };
+                }
+            }
+        }
+        //modifie un Adherent non admin dans la liste pour le rendre admin
+        public async Task modifierAdherentAdmin(Adherent newAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "update Adherent set admin = @admin where id_ad = @id_ad";
+            commande.Parameters.AddWithValue("@id_ad", newAdherent.Id_ad);
+            commande.Parameters.AddWithValue("@admin", newAdherent.Admin);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Adherent changeAdherent = listeAdherents.FirstOrDefault(e => e.Id_ad == newAdherent.Id_ad);
+                if (changeAdherent != null)
+                {
+                    int index = listeAdherents.IndexOf(changeAdherent);
+                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id, Admin = newAdherent.Admin };
                 }
             }
         }

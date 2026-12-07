@@ -14,6 +14,109 @@
     </Window.SystemBackdrop>
 
     <Grid>
-        <Grid />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <MenuBar Grid.Row="0">
+            <MenuBarItem Title="Gestion du parc">
+                <MenuFlyoutItem
+                    x:Name="PageConnection"
+                    Click="PageConnection_Click"
+                    Text="Afficher" />
+                <MenuFlyoutItem
+                    x:Name="PageSeance"
+                    Click="PageSeance_Click"
+                    Text="Gérer les séances" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="PageDéconnexion"
+                    Click="PageDéconnexion_Click"
+                    Text="Déconnexion" />
+            </MenuBarItem>
+            <MenuBarItem Title="Admin" Visibility="Collapsed">
+                <MenuFlyoutItem
+                    x:Name="PageAjoutAdministrateur"
+                    Click="AjoutAdministrateur_Click"
+                    Text="Ajouter Administrateur" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="PageAdherent"
+                    Click="PageAdherent_Click"
+                    Text="Gérer les adhérents" />
+                <MenuFlyoutItem
+                    x:Name="PageAjoutAdherent"
+                    Click="PageAjoutAdherent_Click"
+                    Text="Ajouter Adhérent" />
+                <MenuFlyoutItem
+                    x:Name="PageModifieAdherent"
+                    Click="PageModifieAdherent_Click"
+                    Text="Modifier Adhérent" />
+                <MenuFlyoutItem
+                    x:Name="PageDetailsAdherent"
+                    Click="PageDetailsAdherent_Click"
+                    Text="Détails Adhérent" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="PageActivite"
+                    Click="PageActivite_Click_1"
+                    Text="Gérer les activités" />
+                <MenuFlyoutItem
+                    x:Name="PageAjoutActivite"
+                    Click="PageAjoutActivite_Click_1"
+                    Text="Ajouter Activité" />
+                <MenuFlyoutItem
+                    x:Name="PageModifieActivite"
+                    Click="PageModifieActivite_Click_1"
+                    Text="Modifier Activité" />
+                <MenuFlyoutItem
+                    x:Name="PageDetailsActivite"
+                    Click="PageDetailsActivite_Click_1"
+                    Text="Détails Activité" />
+
+                <MenuFlyoutSeparator />
+
+                
+                <MenuFlyoutItem
+                    x:Name="PageAjoutSeance"
+                    Click="PageAjoutSeance_Click"
+                    Text="Ajouter Séance" />
+                <MenuFlyoutItem
+                    x:Name="PageModifieSeance"
+                    Click="PageModifieSeance_Click"
+                    Text="Modifier Séance" />
+                <MenuFlyoutItem
+                    x:Name="PageDetailsSeance"
+                    Click="PageDetailsSeance_Click"
+                    Text="Détails Séance" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="PageStatistiques"
+                    Click="PageStatistiques_Click"
+                    Text="Statistiques" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="ExporterListAdherents"
+                    Click="ExporterListAdherents_Click"
+                    Text="Exporter Adhérents" />
+                <MenuFlyoutItem
+                    x:Name="ExporterListActivitees"
+                    Click="ExporterListActivitees_Click"
+                    Text="Exporter Activitées" />
+
+            </MenuBarItem>
+        </MenuBar>
+        <Frame x:Name="MainFrameCentreDeLoisire" Grid.Row="1" />
     </Grid>
 </Window>
