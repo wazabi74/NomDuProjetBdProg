@@ -15,18 +15,25 @@ namespace NomDuProjetBdProg
 {
     class SingletonCentreDeLoisire
     {
-        //connection BD
+        //=========================================================================================
+        //======================================Connection BD======================================
+        //=========================================================================================
         string connectionString;
-
-        //observable connection sur Activite, TypeActivite, Adherent, Seance, Participation
+        //=========================================================================================
+        //==================================Observable collections=================================
+        //=========================================================================================
         ObservableCollection<Participation> listeParticipations;
         ObservableCollection<Seance> listeSeances;
         ObservableCollection<Activite> listeActivites;
         ObservableCollection<TypeActivite> listeTypeActivites;
         ObservableCollection<Adherent> listeAdherents;
-
+        //=========================================================================================
+        //=======================================instance==========================================
+        //=========================================================================================
         static SingletonCentreDeLoisire instance = null;
-
+        //=========================================================================================
+        //=================================constructeur privé======================================
+        //=========================================================================================
         private SingletonCentreDeLoisire()
         {
             connectionString = "Server=cours.cegep3r.info;Database=a2026_420335-345ri_eq13;Uid=6297525;Pwd=6297525;";
@@ -36,21 +43,26 @@ namespace NomDuProjetBdProg
             listeTypeActivites = new ObservableCollection<TypeActivite>();
             listeAdherents = new ObservableCollection<Adherent>();
         }
-
-        //retourne l’instance du singleton
+        //=========================================================================================
+        //===================================Instanciation=========================================
+        //=========================================================================================
         public static SingletonCentreDeLoisire getInstance()
         {
             if (instance == null) { instance = new SingletonCentreDeLoisire(); }
             return instance;
         }
-
+        //=========================================================================================
+        //====================================propriétées==========================================
+        //=========================================================================================
         //Propriété qui retourne la liste des TypeActivites, Activites, Adherents, Seances, Participation
         public ObservableCollection<Participation> ListeParticipations => listeParticipations;
         public ObservableCollection<Seance> ListeSeances => listeSeances;
         public ObservableCollection<TypeActivite> ListeTypeActivites => listeTypeActivites;
         public ObservableCollection<Activite> ListeActivites => listeActivites;
         public ObservableCollection<Adherent> ListeAdherents => listeAdherents;
-
+        //=========================================================================================
+        //==================================Charger les listes=====================================
+        //=========================================================================================
         //charge la liste avec tous les Activites
         public async Task chargerActivites()
         {
@@ -80,7 +92,6 @@ namespace NomDuProjetBdProg
                 listeActivites.Add(activite);
             }
         }
-
         //charge la liste avec tous les TypeActivites
         public async Task chargerTypeActivites()
         {
@@ -103,7 +114,6 @@ namespace NomDuProjetBdProg
                 listeTypeActivites.Add(typeActivite);
             }
         }
-
         //charge la liste avec tous les Adherents
         public async Task chargerAdherents()
         {
@@ -131,7 +141,6 @@ namespace NomDuProjetBdProg
                 listeAdherents.Add(adherent);
             }
         }
-
         //charge la liste avec tous les Seances
         public async Task chargerSeances()
         {
@@ -159,8 +168,7 @@ namespace NomDuProjetBdProg
                 listeSeances.Add(seances);
             }
         }
-
-        //charge la liste avec tous les Appreciation
+        //charge la liste avec tous les Appreciations
         public async Task chargerParticipations()
         {
             List<Participation> tempListe = new List<Participation>();
@@ -187,7 +195,7 @@ namespace NomDuProjetBdProg
             }
         }
         //=========================================================================================
-        //=========================================================================================
+        //==================================Chercher le nombre=====================================
         //=========================================================================================
         // nombre de TypeActivites
         public async Task<int> nombreTypeActivites()
@@ -200,7 +208,6 @@ namespace NomDuProjetBdProg
             var res = await commande.ExecuteScalarAsync();
             if (res is not null) { return Convert.ToInt32(res); } else { return 0; }
         }
-
         // nombre d'Activites
         public async Task<int> nombreActivites()
         {
@@ -212,7 +219,6 @@ namespace NomDuProjetBdProg
             var res = await commande.ExecuteScalarAsync();
             if (res is not null) { return Convert.ToInt32(res); } else { return 0; }
         }
-
         // nombre d'Adherents
         public async Task<int> nombreAdherents()
         {
@@ -224,7 +230,6 @@ namespace NomDuProjetBdProg
             var res = await commande.ExecuteScalarAsync();
             if (res is not null) { return Convert.ToInt32(res); } else { return 0; }
         }
-
         // nombre de Seances
         public async Task<int> nombreSeances()
         {
@@ -236,7 +241,6 @@ namespace NomDuProjetBdProg
             var res = await commande.ExecuteScalarAsync();
             if (res is not null) { return Convert.ToInt32(res); } else { return 0; }
         }
-
         // nombre d'Appreciations
         public async Task<int> nombreAppreciations()
         {
@@ -249,7 +253,7 @@ namespace NomDuProjetBdProg
             if (res is not null) { return Convert.ToInt32(res); } else { return 0; }
         }
         //=========================================================================================
-        //=========================================================================================
+        //=========================================Ajouter=========================================
         //=========================================================================================
         //ajoute un TypeActivite dans la liste
         public async Task ajouterTypeActivite(string Nom)
@@ -267,7 +271,6 @@ namespace NomDuProjetBdProg
                 listeTypeActivites.Add(typeActivite);
             }
         }
-
         //ajoute une Activite dans la liste
         public async Task ajouterActivite(string Nom, string Details, TypeActivite Type, decimal Cout_organisation_client, decimal Prix_vente_participation, int Capacite_par_defaut, string Lieu_par_defaut)
         {
@@ -291,7 +294,6 @@ namespace NomDuProjetBdProg
                 listeActivites.Add(activite);
             }
         }
-
         //ajoute un Adherent dans la liste
         public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance)
         {
@@ -313,7 +315,6 @@ namespace NomDuProjetBdProg
                 listeAdherents.Add(adherent);
             }
         }
-
         //ajoute une Seance dans la liste
         public async Task ajouterSeance(int  Id_activity, string Lieu, DateTime Datetime_start, DateTime Datetime_end, int Capacite)
         {
@@ -335,7 +336,6 @@ namespace NomDuProjetBdProg
                 listeSeances.Add(seance);
             }
         }
-
         //ajoute une Participation dans la liste
         public async Task ajouterParticipation(int Id_seance, int Id_adherent, Int16 Appreciation, string Commentaire)
         {
@@ -356,11 +356,8 @@ namespace NomDuProjetBdProg
                 listeParticipations.Add(participation);
             }
         }
-
-
-
         //=========================================================================================
-        //=========================================================================================
+        //=========================================Modifier========================================
         //=========================================================================================
         //modifie un TypeActivite dans la liste
         public async Task modifierTypeActivites(string newNom)
@@ -382,7 +379,6 @@ namespace NomDuProjetBdProg
                 }
             }
         }
-
         //modifie un Activite dans la liste
         public async Task modifierActivite(Activite newActivite)
         {
@@ -410,8 +406,7 @@ namespace NomDuProjetBdProg
                 }
             }
         }
-
-        //modifie un Adherents dans la liste
+        //modifie un Adherent dans la liste
         public async Task modifierAdherent(Adherent newAdherent)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -433,12 +428,11 @@ namespace NomDuProjetBdProg
                 if (changeAdherent != null)
                 {
                     int index = listeAdherents.IndexOf(changeAdherent);
-                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = new Adherent.Numero_id };
+                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id };
                 }
             }
         }
-
-        //modifie un Seances dans la liste
+        //modifie un Seance dans la liste
         public async Task modifierSeance(Seance newseance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -463,7 +457,6 @@ namespace NomDuProjetBdProg
                 }
             }
         }
-
         //modifie un Participation dans la liste
         public async Task modifierParticipation(Participation newParticipation)
         {
@@ -480,7 +473,7 @@ namespace NomDuProjetBdProg
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Participation changeParticipation = listeParticipations.FirstOrDefault(p => p.Id == newParticipation.Id);
+                Participation changeParticipation = listeParticipations.FirstOrDefault(p => p.Id_pa == newParticipation.Id_pa);
                 if (changeParticipation != null)
                 {
                     int index = listeParticipations.IndexOf(changeParticipation);
@@ -489,48 +482,225 @@ namespace NomDuProjetBdProg
             }
         }
         //=========================================================================================
+        //========================================Supprimer========================================
         //=========================================================================================
-        //=========================================================================================
-        //supprime un TypeActivites, Activites, Adherents, Seances, Appreciation en fonction de son id
-        public async Task supprimerEvenement(int id)
+        //supprime un TypeActivite en fonction de son nom
+        public async Task supprimerTypeActivite(string nom)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "delete from evenement where id = @id";
-            commande.Parameters.AddWithValue("@id", id);
+            commande.CommandText = "delete from TypeActivite where nom = @nom";
+            commande.Parameters.AddWithValue("@nom", nom);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
-                if (evenement != null) { listeEvenements.Remove(evenement); }
+                TypeActivite typeActivite = listeTypeActivites.FirstOrDefault(t => t.Nom == nom);
+                if (typeActivite != null)
+                {
+                    listeTypeActivites.Remove(typeActivite);
+                }
+            }
+        }
+        //supprime un Activite en fonction de son id
+        public async Task supprimerActivite(int id_ac)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from Activite where id_ac = @id_ac";
+            commande.Parameters.AddWithValue("@id_ac", id_ac);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Activite activite = listeActivites.FirstOrDefault(a => a.Id_ac == id_ac);
+                if (activite != null) { listeActivites.Remove(activite); }
+            }
+        }
+        //supprime un Adherents en fonction de son id
+        public async Task supprimerAdherent(int id_ad)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from Adherent where id_ad = @id_ad";
+            commande.Parameters.AddWithValue("@id_ad", id_ad);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Adherent adherent = listeAdherents.FirstOrDefault(a => a.Id_ad == id_ad);
+                if (adherent != null) { listeAdherents.Remove(adherent); }
+            }
+        }
+        //supprime une Seances en fonction de son id
+        public async Task supprimerSeances(int id_se)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from Seances where id_se = @id_se";
+            commande.Parameters.AddWithValue("@id_se", id_se);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Seance seance = listeSeances.FirstOrDefault(s => s.Id_se == id_se);
+                if (seance != null) { listeSeances.Remove(seance); }
+            }
+        }
+        //supprime une Participation en fonction de son id
+        public async Task supprimerParticipation(int id_pa)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "delete from Participation where id_pa = @id_pa";
+            commande.Parameters.AddWithValue("@id_pa", id_pa);
+            await con.OpenAsync();
+            int i = await commande.ExecuteNonQueryAsync();
+            if (i > 0)
+            {
+                Participation participation = listeParticipations.FirstOrDefault(p => p.Id_pa == id_pa);
+                if (participation != null) { listeParticipations.Remove(participation); }
             }
         }
 
         //=========================================================================================
+        //==================================bar de recherche=======================================
         //=========================================================================================
-        //=========================================================================================
-        //search bar, un TypeActivites, Activites, Adherents, Seances, Appreciation by title
-        public async Task rechercheParTitre(string recherche)
+        //search bar pour les TypeActivites par nom
+        public async Task rechercheTypeActivitesParNom(string recherche)
         {
-            List<Evenement> tempListe = new List<Evenement>();
+            List<TypeActivite> tempListe = new List<TypeActivite>();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM evenement WHERE titre LIKE @recherche";
-            commande.Parameters.AddWithValue("@recherche", $"{recherche}%");
+            commande.CommandText = "SELECT * FROM TypeActivite WHERE nom LIKE @recherche";
+            commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                Evenement evenement = new Evenement { Id = r.GetInt32("id"), Titre = r.GetString("titre"), Date = r.GetDateTime("dateEvenement") };
-                tempListe.Add(evenement);
+                TypeActivite typeActivite = new TypeActivite { Nom = r.GetString("nom") };
+                tempListe.Add(typeActivite);
             }
-            listeEvenements.Clear();
-            foreach (Evenement evenement in tempListe)
+            listeTypeActivites.Clear();
+            foreach (TypeActivite typeActivite in tempListe)
             {
-                listeEvenements.Add(evenement);
+                listeTypeActivites.Add(typeActivite);
+            }
+        }
+        //search bar pour les Activites par nom
+        public async Task rechercheActivitesParNom(string recherche)
+        {
+            List<Activite> tempListe = new List<Activite>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Activite WHERE nom LIKE @recherche";
+            commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Activite activite = new Activite { Id_ac = r.GetInt32("id_ac"), Nom = r.GetString("nom"), Details = r.GetString("details"), Type = new TypeActivite{ Nom = r.GetString("type") }, Cout_organisation_client = r.GetDecimal("cout_organisation_client"), Prix_vente_participation = r.GetDecimal("prix_vente_participation"), Capacite_par_defaut = r.GetInt32("capacite_par_defaut"), Lieu_par_defaut = r.GetString("lieu_par_defaut") };
+                tempListe.Add(activite);
+            }
+            listeActivites.Clear();
+            foreach (Activite activite in tempListe)
+            {
+                listeActivites.Add(activite);
+            }
+        }
+        //search bar pour les Adherents par nom
+        public async Task rechercheAdherentsParNom(string recherche)
+        {
+            List<Adherent> tempListe = new List<Adherent>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM adherent WHERE nom LIKE @recherche";
+            commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Adherent adherent = new Adherent { Id_ad = r.GetInt32("id_ad"), Nom = r.GetString("nom"), Prenom = r.GetString("prenom"), Adresse = r.GetString("adresse"), DateNaissance = r.GetDateTime("date_naissance"), Numero_id = r.GetString("numero_id") };
+                tempListe.Add(adherent);
+            }
+            listeAdherents.Clear();
+            foreach (Adherent adherent in tempListe)
+            {
+                listeAdherents.Add(adherent);
+            }
+        }
+        //search bar pour les Seances par temps
+        public async Task rechercheSeancesParTemps(DateTime recherche)
+        {
+            List<Seance> tempListe = new List<Seance>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Seance WHERE @recherche BETWEEN datetime_start AND datetime_end";
+            commande.Parameters.AddWithValue("@recherche", recherche);
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activity = r.GetInt32("id_activity"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
+                tempListe.Add(seance);
+            }
+            listeSeances.Clear();
+            foreach (Seance seance in tempListe)
+            {
+                listeSeances.Add(seance);
+            }
+        }
+        //search bar pour les Seances par lieux
+        public async Task rechercheSeancesParLieu(string recherche)
+        {
+            List<Seance> tempListe = new List<Seance>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Seance WHERE lieu like @recherche";
+            commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activity = r.GetInt32("id_activity"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
+                tempListe.Add(seance);
+            }
+            listeSeances.Clear();
+            foreach (Seance seance in tempListe)
+            {
+                listeSeances.Add(seance);
+            }
+        }
+        //search bar pour les Participations par appreciation(1 à 5)
+        public async Task rechercheParticipationsParAppreciation(string recherche)
+        {
+            List<Participation> tempListe = new List<Participation>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM Participation WHERE appreciation = @appreciation";
+            commande.Parameters.AddWithValue("@appreciation", recherche);
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                Participation participation = new Participation { Id_pa = r.GetInt32("id_pa"), Id_seance = r.GetInt32("id_seance"), Id_adherent = r.GetInt32("id_adherent"), Appreciation = r.GetInt16("appreciation"), Commentaire = r.GetString("commentaire") };
+                tempListe.Add(participation);
+            }
+            listeParticipations.Clear();
+            foreach (Participation participation in tempListe)
+            {
+                listeParticipations.Add(participation);
             }
         }
     }
