@@ -363,143 +363,128 @@ namespace NomDuProjetBdProg
         //=========================================================================================
         //=========================================================================================
         //modifie un TypeActivite dans la liste
-        public async Task modifierTypeActivites(string Nom)
+        public async Task modifierTypeActivites(string newNom)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
             commande.CommandText = "update TypeActivite set nom=@nom where nom = @nom";
-            commande.Parameters.AddWithValue("@nom", Nom);
+            commande.Parameters.AddWithValue("@nom", newNom);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                TypeActivite typeActivite = listeTypeActivites.FirstOrDefault(e => e.Nom == Nom);
-                if (typeActivite != null)
+                TypeActivite changeTypeActivite = listeTypeActivites.FirstOrDefault(e => e.Nom == newNom);
+                if (changeTypeActivite != null)
                 {
-                    int index = listeTypeActivites.IndexOf(typeActivite);
-                    listeTypeActivites[index] = new TypeActivite { Nom = Nom };
+                    int index = listeTypeActivites.IndexOf(changeTypeActivite);
+                    listeTypeActivites[index] = new TypeActivite { Nom = newNom };
                 }
             }
         }
 
         //modifie un Activite dans la liste
-        public async Task modifierActivite(Activite activite)
+        public async Task modifierActivite(Activite newActivite)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update Activite set ... where id = @id";
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-            commande.Parameters.AddWithValue("@id_ac", activite.Id_ac);
-
+            commande.CommandText = "update Activite set nom = @nom, details = @details, type = @type, cout_organisation_client = @cout_organisation_client, prix_vente_participation = @prix_vente_participation, capacite_par_defaut = @capacite_par_defaut, lieu_par_defaut = @lieu_par_defaut where id_ac = @id_ac";
+            commande.Parameters.AddWithValue("@id_ac", newActivite.Id_ac);
+            commande.Parameters.AddWithValue("@nom", newActivite.Nom);
+            commande.Parameters.AddWithValue("@details", newActivite.Details);
+            commande.Parameters.AddWithValue("@type", newActivite.Type);
+            commande.Parameters.AddWithValue("@cout_organisation_client", newActivite.Cout_organisation_client);
+            commande.Parameters.AddWithValue("@prix_vente_participation", newActivite.Prix_vente_participation);
+            commande.Parameters.AddWithValue("@capacite_par_defaut", newActivite.Capacite_par_defaut);
+            commande.Parameters.AddWithValue("@lieu_par_defaut", newActivite.Lieu_par_defaut);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Activite nouvActivite = listeActivites.FirstOrDefault(e => e.Id_ac == activite.Id_ac);
-                if (nouvActivite != null)
+                Activite changeActivite = listeActivites.FirstOrDefault(e => e.Id_ac == newActivite.Id_ac);
+                if (changeActivite != null)
                 {
-                    int index = listeActivites.IndexOf(nouvActivite);
-                    listeActivites[index] = new Activite { Id_ac = activite.Id_ac };
+                    int index = listeActivites.IndexOf(changeActivite);
+                    listeActivites[index] = new Activite { Id_ac = newActivite.Id_ac, Nom = newActivite.Nom, Details = newActivite.Details, Type = newActivite.Type, Cout_organisation_client = newActivite.Cout_organisation_client, Prix_vente_participation = newActivite.Prix_vente_participation, Capacite_par_defaut = newActivite.Capacite_par_defaut, Lieu_par_defaut = newActivite.Lieu_par_defaut };
                 }
             }
         }
 
         //modifie un Adherents dans la liste
-        public async Task modifierEvenement(int id, string title, DateTime date)
+        public async Task modifierAdherent(Adherent newAdherent)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
-            commande.Parameters.AddWithValue("@id", id);
-            commande.Parameters.AddWithValue("@title", title);
-            commande.Parameters.AddWithValue("@date", date);
+            commande.CommandText = "update Adherent set nom = @nom, prenom = @prenom, adresse = @adresse, dateNaissance = @dateNaissance, numero_id = @numero_id, age = @age where id_ad = @id_ad";
+            commande.Parameters.AddWithValue("@id_ad", newAdherent.Id_ad);
+            commande.Parameters.AddWithValue("@nom", newAdherent.Nom);
+            commande.Parameters.AddWithValue("@prenom", newAdherent.Prenom);
+            commande.Parameters.AddWithValue("@adresse", newAdherent.Adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", newAdherent.DateNaissance);
+            commande.Parameters.AddWithValue("@numero_id", newAdherent.Numero_id);
+            commande.Parameters.AddWithValue("@age", newAdherent.Age);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
-                if (evenement != null)
+                Adherent changeAdherent = listeAdherents.FirstOrDefault(e => e.Id_ad == newAdherent.Id_ad);
+                if (changeAdherent != null)
                 {
-                    int index = listeEvenements.IndexOf(evenement);
-                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                    int index = listeAdherents.IndexOf(changeAdherent);
+                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = new Adherent.Numero_id };
                 }
             }
         }
 
         //modifie un Seances dans la liste
-        public async Task modifierEvenement(int id, string title, DateTime date)
+        public async Task modifierSeance(Seance newseance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
-            commande.Parameters.AddWithValue("@id", id);
-            commande.Parameters.AddWithValue("@title", title);
-            commande.Parameters.AddWithValue("@date", date);
+            commande.CommandText = "update Seance set id_activity = @id_activity, lieu = @lieu, datetime_start = @datetime_start, datetime_end = @datetime_end, capacite = @capacite where id_se = @id_se";
+            commande.Parameters.AddWithValue("@id_se", newseance.Id_se);
+            commande.Parameters.AddWithValue("@id_activity", newseance.Id_activity);
+            commande.Parameters.AddWithValue("@lieu", newseance.Lieu);
+            commande.Parameters.AddWithValue("@datetime_start", newseance.Datetime_start);
+            commande.Parameters.AddWithValue("@datetime_end", newseance.Datetime_end);
+            commande.Parameters.AddWithValue("@capacite", newseance.Capacite);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
-                if (evenement != null)
+                Seance changeSeance = listeSeances.FirstOrDefault(s => s.Id_se == newseance.Id_se);
+                if (changeSeance != null)
                 {
-                    int index = listeEvenements.IndexOf(evenement);
-                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                    int index = listeSeances.IndexOf(changeSeance);
+                    listeSeances[index] = new Seance { Id_se = newseance.Id_se, Id_activity = newseance.Id_activity, Lieu = newseance.Lieu, Datetime_start = newseance.Datetime_start, Datetime_end = newseance.Datetime_end, Capacite = newseance.Capacite };
                 }
             }
         }
 
-        //modifie un Appreciation dans la liste
-        public async Task modifierEvenement(int id, string title, DateTime date)
+        //modifie un Participation dans la liste
+        public async Task modifierParticipation(Participation newParticipation)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
-            commande.Parameters.AddWithValue("@id", id);
-            commande.Parameters.AddWithValue("@title", title);
-            commande.Parameters.AddWithValue("@date", date);
+            commande.CommandText = "update participation set id_seance = @id_seance, id_adherent = @id_adherent, appreciation = @appreciation, commentaire = @commentaire where id_pa = @id_pa";
+            commande.Parameters.AddWithValue("@id_pa", newParticipation.Id_pa);
+            commande.Parameters.AddWithValue("@id_seance", newParticipation.Id_seance);
+            commande.Parameters.AddWithValue("@id_adherent", newParticipation.Id_adherent);
+            commande.Parameters.AddWithValue("@appreciation", newParticipation.Appreciation);
+            commande.Parameters.AddWithValue("@commentaire", newParticipation.Commentaire);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
-                if (evenement != null)
+                Participation changeParticipation = listeParticipations.FirstOrDefault(p => p.Id == newParticipation.Id);
+                if (changeParticipation != null)
                 {
-                    int index = listeEvenements.IndexOf(evenement);
-                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
-                }
-            }
-        }
-
-        //modifie un TypeActivites, Activites, Adherents, Seances, Appreciation dans la liste
-        public async Task modifierEvenement(int id, string title, DateTime date)
-        {
-            using MySqlConnection con = new MySqlConnection(connectionString);
-            using MySqlCommand commande = new MySqlCommand();
-            commande.Connection = con;
-            commande.CommandText = "update evenement set titre=@title, dateEvenement=@date where id = @id";
-            commande.Parameters.AddWithValue("@id", id);
-            commande.Parameters.AddWithValue("@title", title);
-            commande.Parameters.AddWithValue("@date", date);
-            await con.OpenAsync();
-            int i = await commande.ExecuteNonQueryAsync();
-            if (i > 0)
-            {
-                Evenement evenement = listeEvenements.FirstOrDefault(e => e.Id == id);
-                if (evenement != null)
-                {
-                    int index = listeEvenements.IndexOf(evenement);
-                    listeEvenements[index] = new Evenement { Id = id, Titre = title, Date = date };
+                    int index = listeParticipations.IndexOf(changeParticipation);
+                    listeParticipations[index] = new Participation { Id_pa = newParticipation.Id_pa, Id_seance = newParticipation.Id_seance, Id_adherent = newParticipation.Id_adherent, Appreciation = newParticipation.Appreciation, Commentaire = newParticipation.Commentaire };
                 }
             }
         }
