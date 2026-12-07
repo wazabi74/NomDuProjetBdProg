@@ -24,7 +24,8 @@
                 <MenuFlyoutItem
                     x:Name="PageConnection"
                     Click="PageConnection_Click"
-                    Text="Afficher" />
+                    Text="Connexion"
+                    Visibility="Visible" />
                 <MenuFlyoutItem
                     x:Name="PageSeance"
                     Click="PageSeance_Click"
@@ -37,7 +38,7 @@
                     Click="PageDéconnexion_Click"
                     Text="Déconnexion" />
             </MenuBarItem>
-            <MenuBarItem Title="Admin" Visibility="Collapsed">
+            <MenuBarItem Title="Admin" Visibility="Visible">
                 <MenuFlyoutItem
                     x:Name="PageAjoutAdministrateur"
                     Click="AjoutAdministrateur_Click"
@@ -57,33 +58,24 @@
                     x:Name="PageModifieAdherent"
                     Click="PageModifieAdherent_Click"
                     Text="Modifier Adhérent" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsAdherent"
-                    Click="PageDetailsAdherent_Click"
-                    Text="Détails Adhérent" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
                     x:Name="PageActivite"
-                    Click="PageActivite_Click_1"
+                    Click="PageActivite_Click"
                     Text="Gérer les activités" />
                 <MenuFlyoutItem
                     x:Name="PageAjoutActivite"
-                    Click="PageAjoutActivite_Click_1"
+                    Click="PageAjoutActivite_Click"
                     Text="Ajouter Activité" />
                 <MenuFlyoutItem
                     x:Name="PageModifieActivite"
-                    Click="PageModifieActivite_Click_1"
+                    Click="PageModifieActivite_Click"
                     Text="Modifier Activité" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsActivite"
-                    Click="PageDetailsActivite_Click_1"
-                    Text="Détails Activité" />
 
                 <MenuFlyoutSeparator />
 
-                
                 <MenuFlyoutItem
                     x:Name="PageAjoutSeance"
                     Click="PageAjoutSeance_Click"
@@ -92,10 +84,6 @@
                     x:Name="PageModifieSeance"
                     Click="PageModifieSeance_Click"
                     Text="Modifier Séance" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsSeance"
-                    Click="PageDetailsSeance_Click"
-                    Text="Détails Séance" />
 
                 <MenuFlyoutSeparator />
 

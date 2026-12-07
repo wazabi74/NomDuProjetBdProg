@@ -50,5 +50,12 @@ namespace NomDuProjetBdProg
                 }
             }
         }
+
+        private void btnDetailsActivitee_Click(object sender, RoutedEventArgs e)
+        {
+            Activite activite = (Activite)((Button)sender).DataContext;
+
+            Frame.Navigate(typeof(DetailsActiviteePage), activite);
+        }
     }
 }

@@ -390,7 +390,7 @@ namespace NomDuProjetBdProg
             commande.Parameters.AddWithValue("@id_ac", newActivite.Id_ac);
             commande.Parameters.AddWithValue("@nom", newActivite.Nom);
             commande.Parameters.AddWithValue("@details", newActivite.Details);
-            commande.Parameters.AddWithValue("@type", newActivite.Type);
+            commande.Parameters.AddWithValue("@type", newActivite.Type.Nom);
             commande.Parameters.AddWithValue("@cout_organisation_client", newActivite.Cout_organisation_client);
             commande.Parameters.AddWithValue("@prix_vente_participation", newActivite.Prix_vente_participation);
             commande.Parameters.AddWithValue("@capacite_par_defaut", newActivite.Capacite_par_defaut);

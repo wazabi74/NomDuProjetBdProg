@@ -67,7 +67,7 @@
                             Maximum="9999.99"
                             Minimum="-9999.99"
                             PlaceholderText="Ex : 150.00"
-                            SmallChange="0.01"
+                            SmallChange="1"
                             SpinButtonPlacementMode="Inline"
                             ValidationMode="InvalidInputOverwritten"
                             Value="0" />
@@ -79,7 +79,7 @@
                             Maximum="9999.99"
                             Minimum="-9999.99"
                             PlaceholderText="Ex : 10.00"
-                            SmallChange="0.01"
+                            SmallChange="1"
                             SpinButtonPlacementMode="Inline"
                             ValidationMode="InvalidInputOverwritten"
                             Value="0" />

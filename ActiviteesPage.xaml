@@ -31,65 +31,50 @@
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                             BorderThickness="1"
                             CornerRadius="8">
-                            <StackPanel Spacing="8">
-                                <TextBlock
-                                    FontSize="22"
-                                    FontWeight="Bold"
-                                    Text="{x:Bind Nom}" />
-                                <TextBlock
-                                    Opacity="0.8"
-                                    Text="{x:Bind Details}"
-                                    TextWrapping="Wrap" />
-                                <TextBlock FontWeight="SemiBold" Text="{x:Bind Type.Nom}" />
-                                <Grid ColumnSpacing="20">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Text="Coût organisation" />
-                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Cout_organisation_client}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Text="Prix participation" />
-                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Prix_vente_participation}" />
-                                    </StackPanel>
-                                </Grid>
-                                <Grid ColumnSpacing="10">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Grid.Column="0">
-                                        <TextBlock Text="Capacité par défaut" />
-                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Capacite_par_defaut}" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock Text="Lieu" />
-                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Lieu_par_defaut}" />
-                                    </StackPanel>
-                                    <StackPanel
-                                        Grid.Column="2"
-                                        HorizontalAlignment="Right"
-                                        VerticalAlignment="Center">
-                                        <Button
-                                            x:Name="btnSupprimerActivitee"
-                                            Padding="14,8"
-                                            Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
-                                            BorderThickness="0"
-                                            Click="btnSupprimerActivitee_Click"
-                                            CornerRadius="6"
-                                            FontWeight="SemiBold"
-                                            Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <FontIcon FontSize="14" Glyph="&#xE74D;" />
-                                                <TextBlock Text="Supprimer" />
-                                            </StackPanel>
-                                        </Button>
-                                    </StackPanel>
-                                </Grid>
-                            </StackPanel>
+                            <Grid ColumnSpacing="15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="6">
+                                    <TextBlock
+                                        FontSize="22"
+                                        FontWeight="Bold"
+                                        Text="{x:Bind Nom}" />
+                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind Type.Nom}" />
+                                    <TextBlock Opacity="0.8" Text="{x:Bind Lieu_par_defaut}" />
+                                </StackPanel>
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="8">
+                                    <Button
+                                        x:Name="btnDetailsActivitee"
+                                        Padding="14,8"
+                                        Click="btnDetailsActivitee_Click"
+                                        CornerRadius="6"
+                                        FontWeight="SemiBold">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon FontSize="14" Glyph="&#xE8A5;" />
+                                            <TextBlock Text="Détails" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button
+                                        x:Name="btnSupprimerActivitee"
+                                        Padding="14,8"
+                                        Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
+                                        BorderThickness="0"
+                                        Click="btnSupprimerActivitee_Click"
+                                        CornerRadius="6"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                            <TextBlock Text="Supprimer" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </ListView.ItemTemplate>

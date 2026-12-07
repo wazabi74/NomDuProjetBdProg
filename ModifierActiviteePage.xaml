@@ -1,14 +1,84 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Page
     x:Class="NomDuProjetBdProg.ModifierActiviteePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:NomDuProjetBdProg"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
     <Grid>
-
+        <ScrollViewer>
+            <Grid Padding="30">
+                <StackPanel MaxWidth="600" Spacing="15">
+                    <TextBlock
+                        FontSize="28"
+                        FontWeight="Bold"
+                        Text="Modifier une activité" />
+                    <!--  Sélection de l'activité  -->
+                    <TextBlock FontWeight="SemiBold" Text="Sélectionner une activité" />
+                    <ComboBox
+                        x:Name="cmbActivite"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberPath="Nom"
+                        PlaceholderText="Choisir une activité"
+                        SelectionChanged="cmbActivite_SelectionChanged" />
+                    <TextBlock Text="Nom de l'activité" />
+                    <TextBox x:Name="txtNom" PlaceholderText="Nom" />
+                    <TextBlock Text="Détails" />
+                    <TextBox
+                        x:Name="txtDetails"
+                        MinHeight="80"
+                        AcceptsReturn="True"
+                        PlaceholderText="Détails de l'activité"
+                        TextWrapping="Wrap" />
+                    <TextBlock Text="Type d'activité" />
+                    <ComboBox
+                        x:Name="cmbType"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberPath="Nom"
+                        PlaceholderText="Choisir un type" />
+                    <TextBlock Text="Coût d'organisation client" />
+                    <NumberBox
+                        x:Name="numCoutOrganisation"
+                        HorizontalAlignment="Stretch"
+                        Maximum="9999.99"
+                        Minimum="-9999.99"
+                        SmallChange="0.01"
+                        SpinButtonPlacementMode="Compact" />
+                    <TextBlock Text="Prix de vente participation" />
+                    <NumberBox
+                        x:Name="numPrixVente"
+                        HorizontalAlignment="Stretch"
+                        Maximum="9999.99"
+                        Minimum="-9999.99"
+                        SmallChange="0.01"
+                        SpinButtonPlacementMode="Compact" />
+                    <TextBlock Text="Capacité par défaut" />
+                    <NumberBox
+                        x:Name="numCapacite"
+                        HorizontalAlignment="Stretch"
+                        Maximum="100000"
+                        Minimum="0"
+                        SpinButtonPlacementMode="Compact" />
+                    <TextBlock Text="Lieu par défaut" />
+                    <TextBox x:Name="txtLieu" PlaceholderText="Lieu de l'activité" />
+                    <Button
+                        x:Name="btnModifier"
+                        Margin="0,15,0,0"
+                        HorizontalAlignment="Stretch"
+                        Click="btnModifier_Click"
+                        Content="Modifier l'activité" />
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Margin="0,10,0,0"
+                        FontWeight="Bold"
+                        Foreground="Red"
+                        Text=""
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </Page>

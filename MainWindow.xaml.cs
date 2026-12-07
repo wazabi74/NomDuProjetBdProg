@@ -53,14 +53,6 @@ namespace NomDuProjetBdProg
         }
 
         //Activitées
-        private void PageDetailsActivite_Click(object sender, RoutedEventArgs e)
-        {
-            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(DetailsActiviteePage))
-            {
-                MainFrameCentreDeLoisire.Navigate(typeof(DetailsActiviteePage));
-            }
-        }
-
         private void PageModifieActivite_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ModifierActiviteePage))
