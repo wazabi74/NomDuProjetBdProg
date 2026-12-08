@@ -63,5 +63,10 @@ namespace NomDuProjetBdProg
             Activite activite = (Activite)((Button)sender).DataContext;
             Frame.Navigate(typeof(ModifierActiviteePage), activite);
         }
+
+        private void btnAjouterActivitee_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(AjoutActiviteePage));
+        }
     }
 }

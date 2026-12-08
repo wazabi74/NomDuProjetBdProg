@@ -68,6 +68,13 @@ namespace NomDuProjetBdProg
                 MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPage));
             }
         }
+        private void PageActivitePublique_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ActiviteesPubliquePage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPubliquePage));
+            }
+        }
         
         //TypeActivitées
         private void PageTypeActivite_Click(object sender, RoutedEventArgs e)

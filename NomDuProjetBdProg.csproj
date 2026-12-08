@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="ActiviteesPage.xaml" />
+    <None Remove="ActiviteesPubliquePage.xaml" />
     <None Remove="AjoutActiviteePage.xaml" />
     <None Remove="AjoutTypeActiviteePage.xaml" />
     <None Remove="DetailsActiviteePage.xaml" />
@@ -49,6 +50,11 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ActiviteesPubliquePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="ModifierTypeActiviteePage.xaml">

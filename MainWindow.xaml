@@ -28,10 +28,10 @@
                     Text="Connexion"
                     Visibility="Visible" />
                 <MenuFlyoutItem
-                    x:Name="PageSeance"
-                    Click="PageSeance_Click"
-                    Text="Liste des séances"
-                    Visibility="Collapsed" />
+                    x:Name="PageActivitePublique"
+                    Click="PageActivitePublique_Click"
+                    Text="Liste des activités" />
+
 
                 <MenuFlyoutSeparator Visibility="Collapsed" />
 
@@ -42,7 +42,7 @@
                     Visibility="Collapsed" />
             </MenuBarItem>
 
-            <!--  Admin (va être collapsed après avoir creer l'option de connection)  -->
+            <!--  Admin (va être collapsed après avoir creer l'option de connection admin)  -->
             <MenuBarItem Title="Admin" Visibility="Visible">
                 <MenuFlyoutItem
                     x:Name="PageAjoutAdministrateur"
@@ -58,7 +58,7 @@
                 <MenuFlyoutItem
                     x:Name="PageAjoutAdherent"
                     Click="PageAjoutAdherent_Click"
-                    Text="Ajouter Adhérent" />
+                    Text="Ajouter un adhérent" />
 
                 <MenuFlyoutSeparator />
 
@@ -69,21 +69,25 @@
                 <MenuFlyoutItem
                     x:Name="PageAjoutActivite"
                     Click="PageAjoutActivite_Click"
-                    Text="Ajouter Activité" />
+                    Text="Ajouter une activité" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
                     x:Name="PageTypeActivite"
                     Click="PageTypeActivite_Click"
-                    Text="Liste des activités" />
+                    Text="Liste des types d'activités" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
+                    x:Name="PageSeance"
+                    Click="PageSeance_Click"
+                    Text="Liste des séances" />
+                <MenuFlyoutItem
                     x:Name="PageAjoutSeance"
                     Click="PageAjoutSeance_Click"
-                    Text="Ajouter Séance" />
+                    Text="Ajouter une séance" />
 
                 <MenuFlyoutSeparator />
 

@@ -7,89 +7,146 @@
     xmlns:local="using:NomDuProjetBdProg"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    <ScrollViewer>
-        <Grid Padding="25" RowSpacing="15">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <TextBlock
-                FontSize="30"
-                FontWeight="Bold"
-                Text="Toutes les activités" />
-            <ListView
-                x:Name="ListeActivites"
-                Grid.Row="1"
-                IsItemClickEnabled="False"
-                SelectionMode="None">
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Activite">
-                        <Border
-                            Margin="0,5"
-                            Padding="18"
-                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8">
-                            <Grid ColumnSpacing="15">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Spacing="6">
-                                    <TextBlock
-                                        FontSize="22"
-                                        FontWeight="Bold"
-                                        Text="{x:Bind Nom}" />
-                                    <TextBlock FontWeight="SemiBold" Text="{x:Bind Type.Nom}" />
-                                    <TextBlock Opacity="0.8" Text="{x:Bind Lieu_par_defaut}" />
-                                </StackPanel>
-                                <StackPanel
-                                    Grid.Column="1"
-                                    VerticalAlignment="Center"
-                                    Spacing="6">
-                                    <Button
-                                        x:Name="btnDetailsActivitee"
-                                        Padding="14,8"
-                                        Click="btnDetailsActivitee_Click"
-                                        CornerRadius="6"
-                                        FontWeight="SemiBold">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon FontSize="14" Glyph="&#xE8A5;" />
-                                            <TextBlock Text="Détails" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button
-                                        x:Name="btnModifierActivitee"
-                                        Padding="14,8"
-                                        Click="btnModifierActivitee_Click"
-                                        CornerRadius="6"
-                                        FontWeight="SemiBold">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon FontSize="14" Glyph="&#xE70F;" />
-                                            <TextBlock Text="Modifier" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button
-                                        x:Name="btnSupprimerActivitee"
-                                        Padding="14,8"
-                                        Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
-                                        BorderThickness="0"
-                                        Click="btnSupprimerActivitee_Click"
-                                        CornerRadius="6"
-                                        FontWeight="SemiBold"
-                                        Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon FontSize="14" Glyph="&#xE74D;" />
-                                            <TextBlock Text="Supprimer" />
-                                        </StackPanel>
-                                    </Button>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid
+            Grid.Row="0"
+            Padding="25"
+            Background="{ThemeResource SystemAccentColor}">
+            <StackPanel Spacing="5">
+                <TextBlock
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="Gestion des activités" />
+                <TextBlock
+                    FontSize="14"
+                    Foreground="White"
+                    Text="Consultez, ajoutez et gérez les activités du centre de loisirs"
+                    TextWrapping="Wrap" />
+            </StackPanel>
         </Grid>
-    </ScrollViewer>
+        <ScrollViewer Grid.Row="1">
+            <Grid Padding="25" RowSpacing="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="24"
+                        FontWeight="Bold"
+                        Text="Activités disponibles" />
+                    <Button
+                        x:Name="btnAjouterActivitee"
+                        Grid.Column="1"
+                        Padding="14,10"
+                        Click="btnAjouterActivitee_Click"
+                        CornerRadius="6"
+                        FontWeight="SemiBold">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon FontSize="14" Glyph="&#xE710;" />
+                            <TextBlock Text="Ajouter une activité" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock
+                    x:Name="txtErreur"
+                    Grid.Row="1"
+                    TextWrapping="Wrap" />
+                <ListView
+                    x:Name="ListeActivites"
+                    Grid.Row="3"
+                    IsItemClickEnabled="False"
+                    SelectionMode="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Activite">
+                            <Border
+                                Margin="0,8"
+                                Padding="18"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <Grid ColumnSpacing="15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="180" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Image
+                                        Grid.Column="0"
+                                        Width="180"
+                                        Height="120"
+                                        Source="{x:Bind Image}"
+                                        Stretch="UniformToFill" />
+                                    <StackPanel Grid.Column="1" Spacing="6">
+                                        <TextBlock
+                                            FontSize="22"
+                                            FontWeight="Bold"
+                                            Text="{x:Bind Nom}" />
+                                        <TextBlock FontWeight="SemiBold" Text="{x:Bind Type.Nom}" />
+                                        <TextBlock Text="{x:Bind Details}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Lieu_par_defaut}" />
+                                        <TextBlock Foreground="DarkGoldenrod" Text="{x:Bind MoyenneAppreciation}" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        Spacing="6">
+                                        <Button
+                                            x:Name="btnDetailsActivitee"
+                                            Padding="14,8"
+                                            Click="btnDetailsActivitee_Click"
+                                            CornerRadius="6"
+                                            FontWeight="SemiBold">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="14" Glyph="&#xE8A5;" />
+                                                <TextBlock Text="Détails" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button
+                                            x:Name="btnModifierActivitee"
+                                            Padding="14,8"
+                                            Click="btnModifierActivitee_Click"
+                                            CornerRadius="6"
+                                            FontWeight="SemiBold">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="14" Glyph="&#xE70F;" />
+                                                <TextBlock Text="Modifier" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button
+                                            x:Name="btnSupprimerActivitee"
+                                            Padding="14,8"
+                                            Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
+                                            BorderThickness="0"
+                                            Click="btnSupprimerActivitee_Click"
+                                            CornerRadius="6"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon FontSize="14" Glyph="&#xE74D;" />
+                                                <TextBlock Text="Supprimer" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </Page>
