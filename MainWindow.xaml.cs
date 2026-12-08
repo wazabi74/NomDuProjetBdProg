@@ -68,6 +68,15 @@ namespace NomDuProjetBdProg
                 MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPage));
             }
         }
+        
+        //TypeActivitées
+        private void PageTypeActivite_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(TypeActiviteesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(TypeActiviteesPage));
+            }
+        }
 
         //Séances
         private void PageAjoutSeance_Click(object sender, RoutedEventArgs e)
@@ -107,5 +116,7 @@ namespace NomDuProjetBdProg
         {
 
         }
+
+        
     }
 }

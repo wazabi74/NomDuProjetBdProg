@@ -21,7 +21,7 @@
 
         <MenuBar Grid.Row="0">
             <!--  Public  -->
-            <MenuBarItem Title="Gestion du parc">
+            <MenuBarItem Title="Centre de loisire">
                 <MenuFlyoutItem
                     x:Name="PageConnection"
                     Click="PageConnection_Click"
@@ -70,6 +70,13 @@
                     x:Name="PageAjoutActivite"
                     Click="PageAjoutActivite_Click"
                     Text="Ajouter Activité" />
+
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem
+                    x:Name="PageTypeActivite"
+                    Click="PageTypeActivite_Click"
+                    Text="Liste des activités" />
 
                 <MenuFlyoutSeparator />
 
