@@ -15,8 +15,11 @@
   </PropertyGroup>
   <ItemGroup>
     <None Remove="PageAfficherSessions.xaml" />
+    <None Remove="PageAjoutAdmin.xaml" />
+    <None Remove="PageConnexion.xaml" />
     <None Remove="PageCreationMembre.xaml" />
     <None Remove="PageCreationSession.xaml" />
+    <None Remove="PageStatistiques.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,6 +48,21 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageAjoutAdmin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageConnexion.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageStatistiques.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="PageAfficherSessions.xaml">
