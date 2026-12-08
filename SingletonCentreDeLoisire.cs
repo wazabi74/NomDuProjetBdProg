@@ -650,7 +650,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                Adherent adherent = new Adherent { Id_ad = r.GetInt32("id_ad"), Nom = r.GetString("nom"), Prenom = r.GetString("prenom"), Adresse = r.GetString("adresse"), DateNaissance = r.GetDateTime("date_naissance"), Numero_id = r.GetString("numero_id") };
+                Adherent adherent = new Adherent { Id_ad = r.GetInt32("id_ad"), Nom = r.GetString("nom"), Prenom = r.GetString("prenom"), Adresse = r.GetString("adresse"), DateNaissance = r.GetDateTime("dateNaissance"), Numero_id = r.GetString("numero_id") };
                 tempListe.Add(adherent);
             }
             listeAdherents.Clear();
