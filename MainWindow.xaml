@@ -20,6 +20,7 @@
         </Grid.RowDefinitions>
 
         <MenuBar Grid.Row="0">
+            <!--  Public  -->
             <MenuBarItem Title="Gestion du parc">
                 <MenuFlyoutItem
                     x:Name="PageConnection"
@@ -29,15 +30,19 @@
                 <MenuFlyoutItem
                     x:Name="PageSeance"
                     Click="PageSeance_Click"
-                    Text="Gérer les séances" />
+                    Text="Liste des séances"
+                    Visibility="Collapsed" />
 
-                <MenuFlyoutSeparator />
+                <MenuFlyoutSeparator Visibility="Collapsed" />
 
                 <MenuFlyoutItem
                     x:Name="PageDéconnexion"
                     Click="PageDéconnexion_Click"
-                    Text="Déconnexion" />
+                    Text="Déconnexion"
+                    Visibility="Collapsed" />
             </MenuBarItem>
+
+            <!--  Admin (va être collapsed après avoir creer l'option de connection)  -->
             <MenuBarItem Title="Admin" Visibility="Visible">
                 <MenuFlyoutItem
                     x:Name="PageAjoutAdministrateur"
@@ -49,30 +54,22 @@
                 <MenuFlyoutItem
                     x:Name="PageAdherent"
                     Click="PageAdherent_Click"
-                    Text="Gérer les adhérents" />
+                    Text="Liste des adhérents" />
                 <MenuFlyoutItem
                     x:Name="PageAjoutAdherent"
                     Click="PageAjoutAdherent_Click"
                     Text="Ajouter Adhérent" />
-                <MenuFlyoutItem
-                    x:Name="PageModifieAdherent"
-                    Click="PageModifieAdherent_Click"
-                    Text="Modifier Adhérent" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
                     x:Name="PageActivite"
                     Click="PageActivite_Click"
-                    Text="Gérer les activités" />
+                    Text="Liste des activités" />
                 <MenuFlyoutItem
                     x:Name="PageAjoutActivite"
                     Click="PageAjoutActivite_Click"
                     Text="Ajouter Activité" />
-                <MenuFlyoutItem
-                    x:Name="PageModifieActivite"
-                    Click="PageModifieActivite_Click"
-                    Text="Modifier Activité" />
 
                 <MenuFlyoutSeparator />
 
@@ -80,10 +77,6 @@
                     x:Name="PageAjoutSeance"
                     Click="PageAjoutSeance_Click"
                     Text="Ajouter Séance" />
-                <MenuFlyoutItem
-                    x:Name="PageModifieSeance"
-                    Click="PageModifieSeance_Click"
-                    Text="Modifier Séance" />
 
                 <MenuFlyoutSeparator />
 

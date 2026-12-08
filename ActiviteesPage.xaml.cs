@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -54,8 +55,13 @@ namespace NomDuProjetBdProg
         private void btnDetailsActivitee_Click(object sender, RoutedEventArgs e)
         {
             Activite activite = (Activite)((Button)sender).DataContext;
-
             Frame.Navigate(typeof(DetailsActiviteePage), activite);
+        }
+
+        private void btnModifierActivitee_Click(object sender, RoutedEventArgs e)
+        {
+            Activite activite = (Activite)((Button)sender).DataContext;
+            Frame.Navigate(typeof(ModifierActiviteePage), activite);
         }
     }
 }

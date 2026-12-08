@@ -126,7 +126,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                int id_ad = r.GetInt32("id");
+                int id_ad = r.GetInt32("id_ad");
                 string nom = r.GetString("nom");
                 string numero_id = r.GetString("numero_id");
                 string prenom = r.GetString("prenom");
@@ -361,21 +361,22 @@ namespace NomDuProjetBdProg
         //=========================================Modifier========================================
         //=========================================================================================
         //modifie un TypeActivite dans la liste
-        public async Task modifierTypeActivites(string newNom)
+        public async Task modifierTypeActivites(string ancienNom, string newNom)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update TypeActivite set nom=@nom where nom = @nom";
-            commande.Parameters.AddWithValue("@nom", newNom);
+            commande.CommandText = "update TypeActivite set nom = @newNom where nom = @ancienNom";
+            commande.Parameters.AddWithValue("@newNom", newNom);
+            commande.Parameters.AddWithValue("@ancienNom", ancienNom);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                TypeActivite changeTypeActivite = listeTypeActivites.FirstOrDefault(e => e.Nom == newNom);
-                if (changeTypeActivite != null)
+                TypeActivite typeActivite = listeTypeActivites.FirstOrDefault(t => t.Nom == ancienNom);
+                if (typeActivite != null)
                 {
-                    int index = listeTypeActivites.IndexOf(changeTypeActivite);
+                    int index = listeTypeActivites.IndexOf(typeActivite);
                     listeTypeActivites[index] = new TypeActivite { Nom = newNom };
                 }
             }

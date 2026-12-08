@@ -45,5 +45,31 @@ namespace NomDuProjetBdProg
                 Frame.GoBack();
             }
         }
+
+        private void btnModifierActivitee_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(ModifierActiviteePage), activite);
+        }
+
+        private async void btnSupprimerActivitee_Click(object sender, RoutedEventArgs e)
+        {
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = "Supprimer l'activité",
+                Content = "Voulez-vous supprimer cette activité ?",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
+            ContentDialogResult resultat = await dialogue.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                // Suppression de l'activité à ajouter ici
+
+                Frame.GoBack();
+            }
+        }
     }
 }

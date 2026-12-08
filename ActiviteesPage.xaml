@@ -47,7 +47,7 @@
                                 <StackPanel
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
-                                    Spacing="8">
+                                    Spacing="6">
                                     <Button
                                         x:Name="btnDetailsActivitee"
                                         Padding="14,8"
@@ -57,6 +57,17 @@
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon FontSize="14" Glyph="&#xE8A5;" />
                                             <TextBlock Text="Détails" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button
+                                        x:Name="btnModifierActivitee"
+                                        Padding="14,8"
+                                        Click="btnModifierActivitee_Click"
+                                        CornerRadius="6"
+                                        FontWeight="SemiBold">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon FontSize="14" Glyph="&#xE70F;" />
+                                            <TextBlock Text="Modifier" />
                                         </StackPanel>
                                     </Button>
                                     <Button

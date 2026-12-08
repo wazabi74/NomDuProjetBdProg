@@ -61,6 +61,23 @@
                             <TextBlock Opacity="0.6" Text="Lieu par défaut" />
                             <TextBlock FontSize="16" Text="{x:Bind activite.Lieu_par_defaut}" />
                         </StackPanel>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="15">
+                            <Button
+                                x:Name="btnModifierActivitee"
+                                Padding="20,10"
+                                Click="btnModifierActivitee_Click"
+                                Content="Modifier" />
+                            <Button
+                                x:Name="btnSupprimerActivitee"
+                                Padding="20,10"
+                                Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
+                                Click="btnSupprimerActivitee_Click"
+                                Content="Supprimer"
+                                Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}" />
+                        </StackPanel>
                     </StackPanel>
                 </Border>
             </StackPanel>

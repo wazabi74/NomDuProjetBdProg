@@ -32,6 +32,14 @@ namespace NomDuProjetBdProg
             cmbActivite.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeActivites;
             cmbType.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeTypeActivites;
         }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+
+            cmbActivite.SelectedItem = (Activite)e.Parameter;
+        }
+
         private void cmbActivite_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbActivite.SelectedItem != null)
