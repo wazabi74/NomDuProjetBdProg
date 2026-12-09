@@ -32,5 +32,10 @@ namespace NomDuProjetBdProg
         {
 
         }
+
+        private void btnRetirerAdmin_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

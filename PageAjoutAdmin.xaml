@@ -8,7 +8,10 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-
-    </Grid>
+    <StackPanel>
+        <TextBlock FontWeight="SemiBold" Text="Type d'activité" />
+        <TextBox x:Name="tbxNumeroMembre" PlaceholderText="Numero du membre"/>
+        <Button x:Name="btnRendreAdmin" Click="btnRendreAdmin_Click">Donner droits admin</Button>
+        <Button x:Name="btnRetirerAdmin" Click="btnRetirerAdmin_Click">Retirer droits admin</Button>
+    </StackPanel>
 </Page>
