@@ -111,7 +111,7 @@
                                                             Grid.Column="1"
                                                             VerticalAlignment="Center"
                                                             Click="btnSeances_Click"
-                                                            Content="M'inscrire"
+                                                            Content="S'inscrire"
                                                             Tag="{x:Bind Id_se}" />
                                                     </Grid>
                                                 </Border>

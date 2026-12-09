@@ -45,20 +45,9 @@
             <!--  Admin (va être collapsed après avoir creer l'option de connection admin)  -->
             <MenuBarItem Title="Admin" Visibility="Visible">
                 <MenuFlyoutItem
-                    x:Name="PageAjoutAdministrateur"
-                    Click="AjoutAdministrateur_Click"
-                    Text="Ajouter Administrateur" />
-
-                <MenuFlyoutSeparator />
-
-                <MenuFlyoutItem
                     x:Name="PageAdherent"
                     Click="PageAdherent_Click"
                     Text="Liste des adhérents" />
-                <MenuFlyoutItem
-                    x:Name="PageAjoutAdherent"
-                    Click="PageAjoutAdherent_Click"
-                    Text="Ajouter un adhérent" />
 
                 <MenuFlyoutSeparator />
 
@@ -66,10 +55,6 @@
                     x:Name="PageActivite"
                     Click="PageActivite_Click"
                     Text="Liste des activités" />
-                <MenuFlyoutItem
-                    x:Name="PageAjoutActivite"
-                    Click="PageAjoutActivite_Click"
-                    Text="Ajouter une activité" />
 
                 <MenuFlyoutSeparator />
 
@@ -84,10 +69,6 @@
                     x:Name="PageSeance"
                     Click="PageSeance_Click"
                     Text="Liste des séances" />
-                <MenuFlyoutItem
-                    x:Name="PageAjoutSeance"
-                    Click="PageAjoutSeance_Click"
-                    Text="Ajouter une séance" />
 
                 <MenuFlyoutSeparator />
 

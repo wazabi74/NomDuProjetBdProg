@@ -53,14 +53,6 @@ namespace NomDuProjetBdProg
         }
 
         //Activitées
-        private void PageAjoutActivite_Click(object sender, RoutedEventArgs e)
-        {
-            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(AjoutActiviteePage))
-            {
-                MainFrameCentreDeLoisire.Navigate(typeof(AjoutActiviteePage));
-            }
-        }
-
         private void PageActivite_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ActiviteesPage))
@@ -86,29 +78,16 @@ namespace NomDuProjetBdProg
         }
 
         //Séances
-        private void PageAjoutSeance_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void PageSeance_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(SeancesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(SeancesPage));
+            }
         }
 
         //Adhérents
-        private void PageAjoutAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void PageAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        //AjoutAdmins
-        private void AjoutAdministrateur_Click(object sender, RoutedEventArgs e)
         {
 
         }

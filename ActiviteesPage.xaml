@@ -48,14 +48,14 @@
                         FontWeight="Bold"
                         Text="Activités disponibles" />
                     <Button
-                        x:Name="btnAjouterActivitee"
+                        x:Name="btnAjoutActivitee"
                         Grid.Column="1"
                         Padding="14,10"
-                        Click="btnAjouterActivitee_Click"
+                        Click="btnAjoutActivite_Click"
                         CornerRadius="6"
                         FontWeight="SemiBold">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon FontSize="14" Glyph="&#xE710;" />
+                            <FontIcon Glyph="&#xE710;" />
                             <TextBlock Text="Ajouter une activité" />
                         </StackPanel>
                     </Button>

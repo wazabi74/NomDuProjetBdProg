@@ -72,7 +72,7 @@ namespace NomDuProjetBdProg
             Frame.Navigate(typeof(ModifierActiviteePage), activite);
         }
 
-        private void btnAjouterActivitee_Click(object sender, RoutedEventArgs e)
+        private void btnAjoutActivite_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(AjoutActiviteePage));
         }
