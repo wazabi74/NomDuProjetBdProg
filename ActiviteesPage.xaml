@@ -65,7 +65,7 @@
                     Grid.Row="1"
                     TextWrapping="Wrap" />
                 <ListView
-                    x:Name="ListeActivites"
+                    x:Name="lvActivites"
                     Grid.Row="3"
                     IsItemClickEnabled="False"
                     SelectionMode="None">

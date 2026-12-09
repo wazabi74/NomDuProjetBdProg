@@ -27,6 +27,14 @@ namespace NomDuProjetBdProg
         public ActiviteesPage()
         {
             InitializeComponent();
+            lvActivites.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeActivites;
+            Page_Loaded();
+        }
+
+        private async void Page_Loaded()
+        {
+            await SingletonCentreDeLoisire.getInstance().chargerParticipations();
+            await SingletonCentreDeLoisire.getInstance().chargerActivites();
         }
 
         private async void btnSupprimerActivitee_Click(object sender, RoutedEventArgs e)

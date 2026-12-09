@@ -28,7 +28,12 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
             lvTypeActivite.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeTypeActivites;
-            SingletonCentreDeLoisire.getInstance().chargerTypeActivites();
+            Page_Loaded();
+        }
+
+        private async void Page_Loaded()
+        {
+            await SingletonCentreDeLoisire.getInstance().chargerTypeActivites();
         }
 
         private void btnAjoutType_Click(object sender, RoutedEventArgs e)

@@ -78,7 +78,7 @@
                                             <TextBlock FontWeight="SemiBold" Text="{x:Bind Type.Nom}" />
                                             <TextBlock Text="{x:Bind Details}" TextWrapping="Wrap" />
                                             <TextBlock Text="{x:Bind Lieu_par_defaut}" />
-                                            <TextBlock Foreground="DarkGoldenrod" Text="{x:Bind MoyenneAppreciation, Mode=OneWay}" />
+                                            <TextBlock Foreground="DarkGoldenrod" Text="{x:Bind MoyenneAppreciation}" />
                                         </StackPanel>
                                     </Grid>
                                     <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
@@ -104,7 +104,7 @@
                                                             <TextBlock FontWeight="SemiBold" Text="{x:Bind Datetime_start}" />
                                                             <TextBlock Text="{x:Bind Datetime_end}" />
                                                             <TextBlock Text="{x:Bind Lieu}" />
-                                                            <TextBlock Opacity="0.7" Text="{x:Bind Capacite, Mode=OneWay}" />
+                                                            <TextBlock Opacity="0.7" Text="{x:Bind Capacite}" />
                                                         </StackPanel>
                                                         <Button
                                                             x:Name="btnSeance"
