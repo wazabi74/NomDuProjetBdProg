@@ -107,9 +107,10 @@
                                                             <TextBlock Opacity="0.7" Text="{x:Bind Capacite, Mode=OneWay}" />
                                                         </StackPanel>
                                                         <Button
+                                                            x:Name="btnSeance"
                                                             Grid.Column="1"
                                                             VerticalAlignment="Center"
-                                                            Click="btnInscrireSeance_Click"
+                                                            Click="btnSeances_Click"
                                                             Content="M'inscrire"
                                                             Tag="{x:Bind Id_se}" />
                                                     </Grid>

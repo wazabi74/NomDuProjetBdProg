@@ -23,19 +23,17 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <!--  Titre  -->
                 <TextBlock
                     Margin="0,0,0,10"
                     FontSize="30"
                     FontWeight="Bold"
                     Text="Ajouter une activité" />
-                <!--  Nom  -->
                 <StackPanel Grid.Row="1" Spacing="6">
                     <TextBlock FontWeight="SemiBold" Text="Nom de l'activité" />
                     <TextBox x:Name="txtNom" PlaceholderText="Ex : Soccer" />
                 </StackPanel>
-                <!--  Détails  -->
                 <StackPanel Grid.Row="2" Spacing="6">
                     <TextBlock FontWeight="SemiBold" Text="Détails" />
                     <TextBox
@@ -45,7 +43,6 @@
                         PlaceholderText="Description de l'activité"
                         TextWrapping="Wrap" />
                 </StackPanel>
-                <!--  Type  -->
                 <StackPanel Grid.Row="3" Spacing="6">
                     <TextBlock FontWeight="SemiBold" Text="Type d'activité" />
                     <ComboBox
@@ -54,8 +51,20 @@
                         DisplayMemberPath="Nom"
                         PlaceholderText="Sélectionner un type" />
                 </StackPanel>
-                <!--  Coûts  -->
-                <Grid Grid.Row="4" ColumnSpacing="15">
+                <StackPanel Grid.Row="4" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="URL de l'image" />
+                    <TextBox
+                        x:Name="txtImage"
+                        PlaceholderText="https://exemple.com/image.jpg"
+                        TextChanged="txtImage_TextChanged" />
+                    <Image
+                        x:Name="imgApercu"
+                        Width="200"
+                        Height="130"
+                        HorizontalAlignment="Left"
+                        Stretch="UniformToFill" />
+                </StackPanel>
+                <Grid Grid.Row="5" ColumnSpacing="15">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
@@ -85,8 +94,7 @@
                             Value="0" />
                     </StackPanel>
                 </Grid>
-                <!--  Capacité et lieu  -->
-                <Grid Grid.Row="5" ColumnSpacing="15">
+                <Grid Grid.Row="6" ColumnSpacing="15">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
@@ -108,16 +116,14 @@
                         <TextBox x:Name="txtLieu" PlaceholderText="Ex : Gymnase" />
                     </StackPanel>
                 </Grid>
-                <!--  Message  -->
                 <TextBlock
                     x:Name="txtErrorMessage"
-                    Grid.Row="6"
+                    Grid.Row="7"
                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                     TextWrapping="Wrap" />
-                <!--  Bouton  -->
                 <Button
                     x:Name="btnAjouterActivite"
-                    Grid.Row="7"
+                    Grid.Row="8"
                     Padding="12"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
