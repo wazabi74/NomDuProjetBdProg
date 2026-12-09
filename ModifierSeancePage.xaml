@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.ModifierSeancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Padding="30" Spacing="18">
+                <TextBlock
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Text="Modifier une séance" />
+                <Border
+                    Padding="25"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <StackPanel Spacing="15">
+                        <TextBlock FontWeight="SemiBold" Text="Activité associée" />
+                        <ComboBox
+                            x:Name="cmbActivite"
+                            DisplayMemberPath="Nom"
+                            PlaceholderText="Choisir une activité" />
+                        <TextBlock FontWeight="SemiBold" Text="Lieu" />
+                        <TextBox x:Name="txtLieu" PlaceholderText="Lieu de la séance" />
+                        <TextBlock FontWeight="SemiBold" Text="Date de début" />
+                        <DatePicker x:Name="dateDebut" />
+                        <TextBlock FontWeight="SemiBold" Text="Heure de début" />
+                        <TimePicker x:Name="heureDebut" />
+                        <TextBlock FontWeight="SemiBold" Text="Date de fin" />
+                        <DatePicker x:Name="dateFin" />
+                        <TextBlock FontWeight="SemiBold" Text="Heure de fin" />
+                        <TimePicker x:Name="heureFin" />
+                        <TextBlock FontWeight="SemiBold" Text="Capacité maximale" />
+                        <NumberBox
+                            x:Name="txtCapacite"
+                            Minimum="1"
+                            PlaceholderText="Nombre de participants"
+                            SpinButtonPlacementMode="Inline" />
+                        <TextBlock
+                            x:Name="txtErreur"
+                            Foreground="Red"
+                            TextWrapping="Wrap" />
+                        <Button
+                            x:Name="btnModifierSeance"
+                            HorizontalAlignment="Stretch"
+                            Click="btnModifierSeance_Click"
+                            Content="Enregistrer les modifications" />
+                        <Button
+                            x:Name="btnAnnuler"
+                            HorizontalAlignment="Stretch"
+                            Click="btnAnnuler_Click"
+                            Content="Retour" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

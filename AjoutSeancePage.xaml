@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.AjoutSeancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <ScrollViewer>
+            <Grid
+                MaxWidth="750"
+                Padding="30"
+                HorizontalAlignment="Center"
+                RowSpacing="18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Text="Ajouter une séance" />
+                <StackPanel Grid.Row="1" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Activité" />
+                    <ComboBox
+                        x:Name="cmbActivite"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberPath="Nom"
+                        PlaceholderText="Sélectionner une activité" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Lieu" />
+                    <TextBox x:Name="txtLieu" PlaceholderText="Ex : Gymnase principal" />
+                </StackPanel>
+                <TextBlock
+                    Grid.Row="3"
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Text="Date et heure de début" />
+                <Grid Grid.Row="4" ColumnSpacing="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Date de début" />
+                        <DatePicker x:Name="dateDebut" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="Heure de début" />
+                        <TimePicker
+                            x:Name="heureDebut"
+                            HorizontalAlignment="Stretch"
+                            ClockIdentifier="24HourClock" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock
+                    Grid.Row="5"
+                    FontSize="20"
+                    FontWeight="SemiBold"
+                    Text="Date et heure de fin" />
+                <Grid Grid.Row="6" ColumnSpacing="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Date de fin" />
+                        <DatePicker x:Name="dateFin" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock Text="Heure de fin" />
+                        <TimePicker
+                            x:Name="heureFin"
+                            HorizontalAlignment="Stretch"
+                            ClockIdentifier="24HourClock" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Grid.Row="7" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Capacité maximale" />
+                    <NumberBox
+                        x:Name="txtCapacite"
+                        Maximum="999999"
+                        Minimum="1"
+                        PlaceholderText="Ex : 20"
+                        SmallChange="1"
+                        SpinButtonPlacementMode="Inline"
+                        ValidationMode="InvalidInputOverwritten"
+                        Value="1" />
+                </StackPanel>
+                <StackPanel Grid.Row="8" Spacing="12">
+                    <TextBlock
+                        x:Name="txtErreur"
+                        Foreground="Red"
+                        TextWrapping="Wrap" />
+                    <Button
+                        x:Name="btnAjouterSeance"
+                        Padding="12"
+                        HorizontalAlignment="Stretch"
+                        Click="btnAjouterSeance_Click"
+                        Content="Ajouter la séance" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

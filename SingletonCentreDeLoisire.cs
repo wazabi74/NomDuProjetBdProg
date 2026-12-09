@@ -134,6 +134,22 @@ namespace NomDuProjetBdProg
                 }
             }
         }
+        // Charge les activités nécessaires à la création d'une séance
+        public async Task<List<Activite>> chargerActivitesPourSeance()
+        {
+            List<Activite> tempListe = new List<Activite>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT id_ac, nom FROM Activite";
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                tempListe.Add(new Activite {Id_ac = r.GetInt32("id_ac"), Nom = r.GetString("nom")});
+            }
+            return tempListe;
+        }
         //charge la liste avec tous les TypeActivites
         public async Task chargerTypeActivites()
         {
@@ -607,7 +623,7 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "delete from Seances where id_se = @id_se";
+            commande.CommandText = "delete from Seance where id_se = @id_se";
             commande.Parameters.AddWithValue("@id_se", id_se);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();

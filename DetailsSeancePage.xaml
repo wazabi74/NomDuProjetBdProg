@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.DetailsSeancePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="30" Spacing="20">
+            <TextBlock
+                FontSize="30"
+                FontWeight="Bold"
+                Text="Détails de la séance" />
+            <Border
+                Padding="25"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="10">
+                <StackPanel Spacing="18">
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="Informations générales" />
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Numéro de la séance" />
+                        <TextBlock x:Name="txtIdSeance" FontSize="17" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Activité associée" />
+                        <TextBlock x:Name="txtActivite" FontSize="17" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Lieu" />
+                        <TextBlock x:Name="txtLieu" FontSize="17" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Date et heure de début" />
+                        <TextBlock x:Name="txtDebut" FontSize="17" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Date et heure de fin" />
+                        <TextBlock x:Name="txtFin" FontSize="17" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock FontWeight="SemiBold" Text="Capacité maximale" />
+                        <TextBlock x:Name="txtCapacite" FontSize="17" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Button
+                x:Name="btnRetour"
+                HorizontalAlignment="Left"
+                Click="btnRetour_Click"
+                Content="Retour" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

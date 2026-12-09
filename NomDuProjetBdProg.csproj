@@ -17,10 +17,14 @@
     <None Remove="ActiviteesPage.xaml" />
     <None Remove="ActiviteesPubliquePage.xaml" />
     <None Remove="AjoutActiviteePage.xaml" />
+    <None Remove="AjoutSeancePage.xaml" />
     <None Remove="AjoutTypeActiviteePage.xaml" />
     <None Remove="DetailsActiviteePage.xaml" />
+    <None Remove="DetailsSeancePage.xaml" />
     <None Remove="ModifierActiviteePage.xaml" />
+    <None Remove="ModifierSeancePage.xaml" />
     <None Remove="ModifierTypeActiviteePage.xaml" />
+    <None Remove="SeancesPage.xaml" />
     <None Remove="TypeActiviteesPage.xaml" />
   </ItemGroup>
 
@@ -50,6 +54,26 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ModifierSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="SeancesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="DetailsSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="AjoutSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="ActiviteesPubliquePage.xaml">
