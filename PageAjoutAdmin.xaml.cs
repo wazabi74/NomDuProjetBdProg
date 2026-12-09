@@ -27,5 +27,10 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
         }
+
+        private void btnRendreAdmin_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
