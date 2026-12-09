@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.AjoutActiviteePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <ScrollViewer>
+            <Grid
+                MaxWidth="750"
+                Padding="30"
+                HorizontalAlignment="Center"
+                RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    Margin="0,0,0,10"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Text="Ajouter une activité" />
+                <StackPanel Grid.Row="1" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Nom de l'activité" />
+                    <TextBox x:Name="txtNom" PlaceholderText="Ex : Soccer" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Détails" />
+                    <TextBox
+                        x:Name="txtDetails"
+                        MinHeight="100"
+                        AcceptsReturn="True"
+                        PlaceholderText="Description de l'activité"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Row="3" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Type d'activité" />
+                    <ComboBox
+                        x:Name="cmbTypeActivite"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberPath="Nom"
+                        PlaceholderText="Sélectionner un type" />
+                </StackPanel>
+                <StackPanel Grid.Row="4" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="URL de l'image" />
+                    <TextBox
+                        x:Name="txtImage"
+                        PlaceholderText="https://exemple.com/image.jpg"
+                        TextChanged="txtImage_TextChanged" />
+                    <Image
+                        x:Name="imgApercu"
+                        Width="200"
+                        Height="130"
+                        HorizontalAlignment="Left"
+                        Stretch="UniformToFill" />
+                </StackPanel>
+                <Grid Grid.Row="5" ColumnSpacing="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="6">
+                        <TextBlock FontWeight="SemiBold" Text="Coût d'organisation ($)" />
+                        <NumberBox
+                            x:Name="txtCoutOrganisation"
+                            Maximum="9999.99"
+                            Minimum="-9999.99"
+                            PlaceholderText="Ex : 150.00"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"
+                            ValidationMode="InvalidInputOverwritten"
+                            Value="0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock FontWeight="SemiBold" Text="Prix par participation ($)" />
+                        <NumberBox
+                            x:Name="txtPrixParticipation"
+                            Maximum="9999.99"
+                            Minimum="-9999.99"
+                            PlaceholderText="Ex : 10.00"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"
+                            ValidationMode="InvalidInputOverwritten"
+                            Value="0" />
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="6" ColumnSpacing="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="6">
+                        <TextBlock FontWeight="SemiBold" Text="Capacité par défaut" />
+                        <NumberBox
+                            x:Name="txtCapacite"
+                            Maximum="999999"
+                            Minimum="1"
+                            PlaceholderText="Ex : 20"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Inline"
+                            ValidationMode="InvalidInputOverwritten"
+                            Value="1" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock FontWeight="SemiBold" Text="Lieu par défaut" />
+                        <TextBox x:Name="txtLieu" PlaceholderText="Ex : Gymnase" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock
+                    x:Name="txtErrorMessage"
+                    Grid.Row="7"
+                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="btnAjouterActivite"
+                    Grid.Row="8"
+                    Padding="12"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                    Click="btnAjouterActivite_Click"
+                    Content="Ajouter l'activité"
+                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -20,82 +20,55 @@
         </Grid.RowDefinitions>
 
         <MenuBar Grid.Row="0">
-            <MenuBarItem Title="Gestion du parc">
+            <!--  Public  -->
+            <MenuBarItem Title="Centre de loisire">
                 <MenuFlyoutItem
                     x:Name="PageConnection"
                     Click="PageConnection_Click"
-                    Text="Afficher" />
+                    Text="Connexion"
+                    Visibility="Visible" />
                 <MenuFlyoutItem
-                    x:Name="PageSeance"
-                    Click="PageSeance_Click"
-                    Text="Gérer les séances" />
+                    x:Name="PageActivitePublique"
+                    Click="PageActivitePublique_Click"
+                    Text="Liste des activités" />
 
-                <MenuFlyoutSeparator />
+
+                <MenuFlyoutSeparator Visibility="Collapsed" />
 
                 <MenuFlyoutItem
                     x:Name="PageDéconnexion"
                     Click="PageDéconnexion_Click"
-                    Text="Déconnexion" />
+                    Text="Déconnexion"
+                    Visibility="Collapsed" />
             </MenuBarItem>
-            <MenuBarItem Title="Admin" Visibility="Collapsed">
-                <MenuFlyoutItem
-                    x:Name="PageAjoutAdministrateur"
-                    Click="AjoutAdministrateur_Click"
-                    Text="Ajouter Administrateur" />
 
-                <MenuFlyoutSeparator />
-
+            <!--  Admin (va être collapsed après avoir creer l'option de connection admin)  -->
+            <MenuBarItem Title="Admin" Visibility="Visible">
                 <MenuFlyoutItem
                     x:Name="PageAdherent"
                     Click="PageAdherent_Click"
-                    Text="Gérer les adhérents" />
-                <MenuFlyoutItem
-                    x:Name="PageAjoutAdherent"
-                    Click="PageAjoutAdherent_Click"
-                    Text="Ajouter Adhérent" />
-                <MenuFlyoutItem
-                    x:Name="PageModifieAdherent"
-                    Click="PageModifieAdherent_Click"
-                    Text="Modifier Adhérent" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsAdherent"
-                    Click="PageDetailsAdherent_Click"
-                    Text="Détails Adhérent" />
+                    Text="Liste des adhérents" />
 
                 <MenuFlyoutSeparator />
 
                 <MenuFlyoutItem
                     x:Name="PageActivite"
-                    Click="PageActivite_Click_1"
-                    Text="Gérer les activités" />
-                <MenuFlyoutItem
-                    x:Name="PageAjoutActivite"
-                    Click="PageAjoutActivite_Click_1"
-                    Text="Ajouter Activité" />
-                <MenuFlyoutItem
-                    x:Name="PageModifieActivite"
-                    Click="PageModifieActivite_Click_1"
-                    Text="Modifier Activité" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsActivite"
-                    Click="PageDetailsActivite_Click_1"
-                    Text="Détails Activité" />
+                    Click="PageActivite_Click"
+                    Text="Liste des activités" />
 
                 <MenuFlyoutSeparator />
 
-                
                 <MenuFlyoutItem
-                    x:Name="PageAjoutSeance"
-                    Click="PageAjoutSeance_Click"
-                    Text="Ajouter Séance" />
+                    x:Name="PageTypeActivite"
+                    Click="PageTypeActivite_Click"
+                    Text="Liste des types d'activités" />
+
+                <MenuFlyoutSeparator />
+
                 <MenuFlyoutItem
-                    x:Name="PageModifieSeance"
-                    Click="PageModifieSeance_Click"
-                    Text="Modifier Séance" />
-                <MenuFlyoutItem
-                    x:Name="PageDetailsSeance"
-                    Click="PageDetailsSeance_Click"
-                    Text="Détails Séance" />
+                    x:Name="PageSeance"
+                    Click="PageSeance_Click"
+                    Text="Liste des séances" />
 
                 <MenuFlyoutSeparator />
 

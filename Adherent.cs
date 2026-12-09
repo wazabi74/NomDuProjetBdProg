@@ -26,7 +26,7 @@ namespace NomDuProjetBdProg
                 return age;
             }
         }
-        public bool Admin { get => Admin; set => Admin = false; }
+        public bool Admin { get; set; } = false;
 
         public override string ToString()
         {

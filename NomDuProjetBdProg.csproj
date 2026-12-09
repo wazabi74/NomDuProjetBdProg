@@ -14,11 +14,18 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="PageAfficherSessions.xaml" />
-    <None Remove="PageAjoutAdmin.xaml" />
-    <None Remove="PageConnexion.xaml" />
-    <None Remove="PageCreationMembre.xaml" />
-    <None Remove="PageStatistiques.xaml" />
+    <None Remove="ActiviteesPage.xaml" />
+    <None Remove="ActiviteesPubliquePage.xaml" />
+    <None Remove="AjoutActiviteePage.xaml" />
+    <None Remove="AjoutSeancePage.xaml" />
+    <None Remove="AjoutTypeActiviteePage.xaml" />
+    <None Remove="DetailsActiviteePage.xaml" />
+    <None Remove="DetailsSeancePage.xaml" />
+    <None Remove="ModifierActiviteePage.xaml" />
+    <None Remove="ModifierSeancePage.xaml" />
+    <None Remove="ModifierTypeActiviteePage.xaml" />
+    <None Remove="SeancesPage.xaml" />
+    <None Remove="TypeActiviteesPage.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,27 +56,62 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageAjoutAdmin.xaml">
+    <Page Update="ModifierSeancePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageConnexion.xaml">
+    <Page Update="SeancesPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageStatistiques.xaml">
+    <Page Update="DetailsSeancePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageAfficherSessions.xaml">
+    <Page Update="AjoutSeancePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageCreationMembre.xaml">
+    <Page Update="ActiviteesPubliquePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ModifierTypeActiviteePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="TypeActiviteesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="AjoutTypeActiviteePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="DetailsActiviteePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ModifierActiviteePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="AjoutActiviteePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ActiviteesPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

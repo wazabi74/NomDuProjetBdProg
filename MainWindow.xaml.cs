@@ -53,70 +53,41 @@ namespace NomDuProjetBdProg
         }
 
         //Activitées
-        private void PageDetailsActivite_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageModifieActivite_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageAjoutActivite_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void PageActivite_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ActiviteesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPage));
+            }
+        }
+        private void PageActivitePublique_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(ActiviteesPubliquePage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPubliquePage));
+            }
+        }
+        
+        //TypeActivitées
+        private void PageTypeActivite_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(TypeActiviteesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(TypeActiviteesPage));
+            }
         }
 
         //Séances
-        private void PageDetailsSeance_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageModifieSeance_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageAjoutSeance_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void PageSeance_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(SeancesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(SeancesPage));
+            }
         }
 
         //Adhérents
-        private void PageDetailsAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageModifieAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void PageAjoutAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void PageAdherent_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        //AjoutAdmins
-        private void AjoutAdministrateur_Click(object sender, RoutedEventArgs e)
         {
 
         }
@@ -131,5 +102,7 @@ namespace NomDuProjetBdProg
         {
 
         }
+
+        
     }
 }
