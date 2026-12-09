@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.DetailsActiviteePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Padding="30" Spacing="20">
+                <Button
+                    HorizontalAlignment="Left"
+                    Click="Button_Click"
+                    Content="← Retour" />
+                <TextBlock
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Text="{x:Bind activite.Nom}" />
+                <Border
+                    Padding="20"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="15">
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Identifiant" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Id_ac}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Nom" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Nom}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Description" />
+                            <TextBlock
+                                FontSize="16"
+                                Text="{x:Bind activite.Details}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Type d'activité" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Type.Nom}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Coût d'organisation" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Cout_organisation_client}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Prix de vente par participation" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Prix_vente_participation}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Capacité par défaut" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Capacite_par_defaut}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Opacity="0.6" Text="Lieu par défaut" />
+                            <TextBlock FontSize="16" Text="{x:Bind activite.Lieu_par_defaut}" />
+                        </StackPanel>
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="15">
+                            <Button
+                                x:Name="btnModifierActivitee"
+                                Padding="20,10"
+                                Click="btnModifierActivitee_Click"
+                                Content="Modifier" />
+                            <Button
+                                x:Name="btnSupprimerActivitee"
+                                Padding="20,10"
+                                Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}"
+                                Click="btnSupprimerActivitee_Click"
+                                Content="Supprimer"
+                                Foreground="{ThemeResource SystemFillColorCriticalForegroundBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

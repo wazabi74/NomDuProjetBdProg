@@ -70,20 +70,50 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "Select * from Activite";
+            commande.CommandText = @"
+                SELECT
+                    a.id_ac,
+                    a.nom,
+                    a.details,
+                    a.type,
+                    a.image,
+                    a.cout_organisation_client,
+                    a.prix_vente_participation,
+                    a.capacite_par_defaut,
+                    a.lieu_par_defaut,
+                    COALESCE(AVG(p.appreciation), 0) AS moyenne,
+                    COUNT(p.appreciation) AS nombreEvaluations
+                FROM Activite a
+                LEFT JOIN Seance s ON s.id_activity = a.id_ac
+                LEFT JOIN Participation p ON p.id_seance = s.id_se
+                GROUP BY
+                    a.id_ac,
+                    a.nom,
+                    a.details,
+                    a.type,
+                    a.image,
+                    a.cout_organisation_client,
+                    a.prix_vente_participation,
+                    a.capacite_par_defaut,
+                    a.lieu_par_defaut";
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                int id_ac = r.GetInt32("id_ac");
-                string nom = r.GetString("nom");
-                string details = r.GetString("details");
-                string type = r.GetString("type");
-                decimal cout_organisation_client = r.GetDecimal("cout_organisation_client");
-                decimal prix_vente_participation = r.GetDecimal("prix_vente_participation");
-                int capacite_par_defaut = r.GetInt32("capacite_par_defaut");
-                string lieu_par_defaut = r.GetString("lieu_par_defaut");
-                Activite evenement = new Activite { Id_ac = id_ac, Nom = nom, Details = details, Type = new TypeActivite { Nom = type }, Cout_organisation_client = cout_organisation_client, Prix_vente_participation = prix_vente_participation, Capacite_par_defaut = capacite_par_defaut, Lieu_par_defaut = lieu_par_defaut };
+                Activite evenement = new Activite
+                {
+                    Id_ac = r.GetInt32("id_ac"),
+                    Nom = r.GetString("nom"),
+                    Details = r.GetString("details"),
+                    Type = new TypeActivite{Nom = r.GetString("type")},
+                    Image = r.GetString("image"),
+                    Cout_organisation_client = r.GetDecimal("cout_organisation_client"),
+                    Prix_vente_participation = r.GetDecimal("prix_vente_participation"),
+                    Capacite_par_defaut = r.GetInt32("capacite_par_defaut"),
+                    Lieu_par_defaut = r.GetString("lieu_par_defaut"),
+                    MoyenneAppreciation = r.GetDecimal("moyenne"),
+                    NombreEvaluations = r.GetInt32("nombreEvaluations")
+                };
                 tempListe.Add(evenement);
             }
             listeActivites.Clear();
@@ -91,6 +121,34 @@ namespace NomDuProjetBdProg
             {
                 listeActivites.Add(activite);
             }
+            foreach (Activite activite in listeActivites)
+            {
+                activite.Seances.Clear();
+
+                foreach (Seance seance in listeSeances)
+                {
+                    if (seance.Id_activity == activite.Id_ac)
+                    {
+                        activite.Seances.Add(seance);
+                    }
+                }
+            }
+        }
+        // Charge les activités nécessaires à la création d'une séance
+        public async Task<List<Activite>> chargerActivitesPourSeance()
+        {
+            List<Activite> tempListe = new List<Activite>();
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT id_ac, nom FROM Activite";
+            await con.OpenAsync();
+            using var r = await commande.ExecuteReaderAsync();
+            while (await r.ReadAsync())
+            {
+                tempListe.Add(new Activite {Id_ac = r.GetInt32("id_ac"), Nom = r.GetString("nom")});
+            }
+            return tempListe;
         }
         //charge la liste avec tous les TypeActivites
         public async Task chargerTypeActivites()
@@ -108,7 +166,7 @@ namespace NomDuProjetBdProg
                 TypeActivite typeActivite = new TypeActivite { Nom = nom};
                 tempListe.Add(typeActivite);
             }
-            listeActivites.Clear();
+            listeTypeActivites.Clear();
             foreach (TypeActivite typeActivite in tempListe)
             {
                 listeTypeActivites.Add(typeActivite);
@@ -126,7 +184,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                int id_ad = r.GetInt32("id");
+                int id_ad = r.GetInt32("id_ad");
                 string nom = r.GetString("nom");
                 string numero_id = r.GetString("numero_id");
                 string prenom = r.GetString("prenom");
@@ -272,7 +330,7 @@ namespace NomDuProjetBdProg
             }
         }
         //ajoute une Activite dans la liste
-        public async Task ajouterActivite(string Nom, string Details, TypeActivite Type, decimal Cout_organisation_client, decimal Prix_vente_participation, int Capacite_par_defaut, string Lieu_par_defaut)
+        public async Task ajouterActivite(string Nom, string Details, TypeActivite Type, string Image, decimal Cout_organisation_client, decimal Prix_vente_participation, int Capacite_par_defaut, string Lieu_par_defaut)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
@@ -281,6 +339,7 @@ namespace NomDuProjetBdProg
             commande.Parameters.AddWithValue("@nom", Nom);
             commande.Parameters.AddWithValue("@details", Details);
             commande.Parameters.AddWithValue("@type", Type);
+            commande.Parameters.AddWithValue("@image", Image);
             commande.Parameters.AddWithValue("@cout_organisation_client", Cout_organisation_client);
             commande.Parameters.AddWithValue("@prix_vente_participation", Prix_vente_participation);
             commande.Parameters.AddWithValue("@capacite_par_defaut", Capacite_par_defaut);
@@ -290,7 +349,7 @@ namespace NomDuProjetBdProg
             if (i > 0)
             {
                 int Id_ac = Convert.ToInt32(commande.LastInsertedId);
-                Activite activite = new Activite { Id_ac = Id_ac, Nom = Nom, Details = Details, Type = Type, Cout_organisation_client = Cout_organisation_client, Prix_vente_participation = Prix_vente_participation, Capacite_par_defaut = Capacite_par_defaut, Lieu_par_defaut = Lieu_par_defaut };
+                Activite activite = new Activite { Id_ac = Id_ac, Nom = Nom, Details = Details, Type = Type, Image = Image, Cout_organisation_client = Cout_organisation_client, Prix_vente_participation = Prix_vente_participation, Capacite_par_defaut = Capacite_par_defaut, Lieu_par_defaut = Lieu_par_defaut };
                 listeActivites.Add(activite);
             }
         }
@@ -361,21 +420,22 @@ namespace NomDuProjetBdProg
         //=========================================Modifier========================================
         //=========================================================================================
         //modifie un TypeActivite dans la liste
-        public async Task modifierTypeActivites(string newNom)
+        public async Task modifierTypeActivites(string ancienNom, string newNom)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update TypeActivite set nom=@nom where nom = @nom";
-            commande.Parameters.AddWithValue("@nom", newNom);
+            commande.CommandText = "update TypeActivite set nom = @newNom where nom = @ancienNom";
+            commande.Parameters.AddWithValue("@newNom", newNom);
+            commande.Parameters.AddWithValue("@ancienNom", ancienNom);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
             {
-                TypeActivite changeTypeActivite = listeTypeActivites.FirstOrDefault(e => e.Nom == newNom);
-                if (changeTypeActivite != null)
+                TypeActivite typeActivite = listeTypeActivites.FirstOrDefault(t => t.Nom == ancienNom);
+                if (typeActivite != null)
                 {
-                    int index = listeTypeActivites.IndexOf(changeTypeActivite);
+                    int index = listeTypeActivites.IndexOf(typeActivite);
                     listeTypeActivites[index] = new TypeActivite { Nom = newNom };
                 }
             }
@@ -390,7 +450,8 @@ namespace NomDuProjetBdProg
             commande.Parameters.AddWithValue("@id_ac", newActivite.Id_ac);
             commande.Parameters.AddWithValue("@nom", newActivite.Nom);
             commande.Parameters.AddWithValue("@details", newActivite.Details);
-            commande.Parameters.AddWithValue("@type", newActivite.Type);
+            commande.Parameters.AddWithValue("@type", newActivite.Type.Nom);
+            commande.Parameters.AddWithValue("@image", newActivite.Image);
             commande.Parameters.AddWithValue("@cout_organisation_client", newActivite.Cout_organisation_client);
             commande.Parameters.AddWithValue("@prix_vente_participation", newActivite.Prix_vente_participation);
             commande.Parameters.AddWithValue("@capacite_par_defaut", newActivite.Capacite_par_defaut);
@@ -403,7 +464,7 @@ namespace NomDuProjetBdProg
                 if (changeActivite != null)
                 {
                     int index = listeActivites.IndexOf(changeActivite);
-                    listeActivites[index] = new Activite { Id_ac = newActivite.Id_ac, Nom = newActivite.Nom, Details = newActivite.Details, Type = newActivite.Type, Cout_organisation_client = newActivite.Cout_organisation_client, Prix_vente_participation = newActivite.Prix_vente_participation, Capacite_par_defaut = newActivite.Capacite_par_defaut, Lieu_par_defaut = newActivite.Lieu_par_defaut };
+                    listeActivites[index] = new Activite { Id_ac = newActivite.Id_ac, Nom = newActivite.Nom, Details = newActivite.Details, Type = newActivite.Type, Image = newActivite.Image, Cout_organisation_client = newActivite.Cout_organisation_client, Prix_vente_participation = newActivite.Prix_vente_participation, Capacite_par_defaut = newActivite.Capacite_par_defaut, Lieu_par_defaut = newActivite.Lieu_par_defaut };
                 }
             }
         }
@@ -562,7 +623,7 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "delete from Seances where id_se = @id_se";
+            commande.CommandText = "delete from Seance where id_se = @id_se";
             commande.Parameters.AddWithValue("@id_se", id_se);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
@@ -649,7 +710,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                Adherent adherent = new Adherent { Id_ad = r.GetInt32("id_ad"), Nom = r.GetString("nom"), Prenom = r.GetString("prenom"), Adresse = r.GetString("adresse"), DateNaissance = r.GetDateTime("date_naissance"), Numero_id = r.GetString("numero_id") };
+                Adherent adherent = new Adherent { Id_ad = r.GetInt32("id_ad"), Nom = r.GetString("nom"), Prenom = r.GetString("prenom"), Adresse = r.GetString("adresse"), DateNaissance = r.GetDateTime("dateNaissance"), Numero_id = r.GetString("numero_id") };
                 tempListe.Add(adherent);
             }
             listeAdherents.Clear();
