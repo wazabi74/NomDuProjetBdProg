@@ -17,12 +17,14 @@
     <None Remove="ActiviteesPage.xaml" />
     <None Remove="ActiviteesPubliquePage.xaml" />
     <None Remove="AjoutActiviteePage.xaml" />
+    <None Remove="AjoutAdherentPage.xaml" />
     <None Remove="AjoutSeancePage.xaml" />
     <None Remove="AjoutTypeActiviteePage.xaml" />
     <None Remove="DetailsActiviteePage.xaml" />
+    <None Remove="DetailsAdherentPage.xaml" />
     <None Remove="DetailsSeancePage.xaml" />
     <None Remove="ModifierActiviteePage.xaml" />
-    <None Remove="ModifierAdherent.xaml" />
+    <None Remove="ModifierAdherentPage.xaml" />
     <None Remove="ModifierSeancePage.xaml" />
     <None Remove="ModifierTypeActiviteePage.xaml" />
     <None Remove="PageAdherent.xaml" />
@@ -58,7 +60,17 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="ModifierAdherent.xaml">
+    <Page Update="DetailsAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="ModifierAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="AjoutAdherentPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

@@ -10,6 +10,7 @@ namespace NomDuProjetBdProg
     {
         public int Id_se { get; set; }
         public int Id_activite { get; set; }
+        public int Id_activity => Id_activite;
         public string Lieu { get; set; }
         public required DateTime Datetime_start { get; set; }
         public required DateTime Datetime_end { get; set; }

@@ -42,7 +42,7 @@ namespace NomDuProjetBdProg
             heureFin.Time = seanceActuelle.Datetime_end.TimeOfDay;
             foreach (Activite activite in cmbActivite.Items)
             {
-                if (activite.Id_ac == seanceActuelle.Id_activity)
+                if (activite.Id_ac == seanceActuelle.Id_activite)
                 {
                     cmbActivite.SelectedItem = activite;
                     break;
@@ -77,7 +77,7 @@ namespace NomDuProjetBdProg
             }
             try
             {
-                Seance nouvelleSeance = new Seance {Id_se = seanceActuelle.Id_se, Id_activity = activite.Id_ac, Lieu = txtLieu.Text.Trim(), Datetime_start = datetimeStart, Datetime_end = datetimeEnd, Capacite = capacite};
+                Seance nouvelleSeance = new Seance {Id_se = seanceActuelle.Id_se, Id_activite = activite.Id_ac, Lieu = txtLieu.Text.Trim(), Datetime_start = datetimeStart, Datetime_end = datetimeEnd, Capacite = capacite};
                 await SingletonCentreDeLoisire.getInstance().modifierSeance(nouvelleSeance);
                 txtErreur.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush( Microsoft.UI.Colors.Green);
                 txtErreur.Text = "La séance a été modifiée avec succès !";

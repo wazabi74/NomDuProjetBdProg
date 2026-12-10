@@ -28,11 +28,19 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
             lvSeances.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeSeances;
-            Page_Loaded();
+            Loaded += Page_Loaded;
         }
-        private async void Page_Loaded()
+        private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            await SingletonCentreDeLoisire.getInstance().chargerSeances();
+            try
+            {
+                await SingletonCentreDeLoisire.getInstance().chargerSeances();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur de chargement : " + ex.Message;
+            }
         }
 
         private async void btnRechercher_Click(object sender, RoutedEventArgs e)
