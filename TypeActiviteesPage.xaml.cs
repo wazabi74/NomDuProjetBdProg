@@ -28,12 +28,20 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
             lvTypeActivite.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeTypeActivites;
-            Page_Loaded();
+            Loaded += Page_Loaded;
         }
 
-        private async void Page_Loaded()
+        private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            await SingletonCentreDeLoisire.getInstance().chargerTypeActivites();
+            try
+            {
+                await SingletonCentreDeLoisire.getInstance().chargerTypeActivites();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur de chargement : " + ex.Message;
+            }
         }
 
         private void btnAjoutType_Click(object sender, RoutedEventArgs e)
@@ -69,10 +77,10 @@ namespace NomDuProjetBdProg
                     txtErreur.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Colors.Green);
                     txtErreur.Text = "Le type a été supprimé.";
                 }
-                catch
+                catch (Exception ex)
                 {
                     txtErreur.Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Colors.Red);
-                    txtErreur.Text = "Erreur : impossible de supprimer ce type d'activité.";
+                    txtErreur.Text = "Erreur : impossible de supprimer ce type d'activité." + ex.Message;
                 }
             }
         }
