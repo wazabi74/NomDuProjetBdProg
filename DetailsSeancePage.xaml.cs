@@ -33,7 +33,7 @@ namespace NomDuProjetBdProg
             base.OnNavigatedTo(e);
             Seance seance = (Seance)e.Parameter;
             txtIdSeance.Text = seance.Id_se.ToString();
-            Activite activite = SingletonCentreDeLoisire.getInstance().ListeActivites.FirstOrDefault(a => a.Id_ac == seance.Id_activity);
+            Activite activite = SingletonCentreDeLoisire.getInstance().ListeActivites.FirstOrDefault(a => a.Id_ac == seance.Id_activite);
             txtActivite.Text = activite != null ? activite.Nom : "Activité introuvable";
             txtLieu.Text = seance.Lieu;
             txtDebut.Text = seance.Datetime_start.ToString("dd MMMM yyyy à HH:mm");

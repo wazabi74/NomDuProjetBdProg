@@ -47,10 +47,7 @@
                 </StackPanel>
                 <StackPanel Grid.Row="5" Spacing="6">
                     <TextBlock FontWeight="SemiBold" Text="Date de naissance" />
-                    <DatePicker
-                        x:Name="dpDateNaissance"
-                        HorizontalAlignment="Stretch"
-                        PlaceholderText="Sélectionner une date" />
+                    <DatePicker x:Name="dpDateNaissance" HorizontalAlignment="Stretch" />
                 </StackPanel>
                 <StackPanel Grid.Row="6" Spacing="6">
                     <CheckBox
