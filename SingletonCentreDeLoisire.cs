@@ -354,7 +354,7 @@ namespace NomDuProjetBdProg
             }
         }
         //ajoute un Adherent dans la liste
-        public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance)
+        public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance, bool Admin)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
@@ -365,7 +365,7 @@ namespace NomDuProjetBdProg
             commande.Parameters.AddWithValue("@prenom", Prenom);
             commande.Parameters.AddWithValue("@adresse", Adresse);
             commande.Parameters.AddWithValue("@dateNaissance", DateNaissance);
-            commande.Parameters.AddWithValue("@admin", false);
+            commande.Parameters.AddWithValue("@admin", Admin);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
@@ -489,7 +489,7 @@ namespace NomDuProjetBdProg
                 if (changeAdherent != null)
                 {
                     int index = listeAdherents.IndexOf(changeAdherent);
-                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id };
+                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id, Admin = newAdherent.Admin };
                 }
             }
         }
@@ -697,14 +697,14 @@ namespace NomDuProjetBdProg
                 listeActivites.Add(activite);
             }
         }
-        //search bar pour les Adherents par nom
-        public async Task rechercheAdherentsParNom(string recherche)
+        //search bar pour les Adherents par numero_id
+        public async Task rechercheAdherentsParNumero_id(string recherche)
         {
             List<Adherent> tempListe = new List<Adherent>();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM adherent WHERE nom LIKE @recherche";
+            commande.CommandText = "SELECT * FROM adherent WHERE numero_id LIKE @recherche";
             commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();

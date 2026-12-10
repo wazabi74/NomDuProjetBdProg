@@ -1,3 +1,4 @@
+using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -28,15 +29,23 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
             lvActivites.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeActivites;
-            Page_Loaded();
+            Loaded += Page_Loaded;
         }
 
-        private async void Page_Loaded()
+        private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            await SingletonCentreDeLoisire.getInstance().chargerParticipations();
-            await SingletonCentreDeLoisire.getInstance().chargerActivites();
-        }
-
+            try
+            {
+                await SingletonCentreDeLoisire.getInstance().chargerParticipations();
+                await SingletonCentreDeLoisire.getInstance().chargerActivites();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur de chargement : " + ex.Message;
+            }
+            
+        } 
         private async void btnSupprimerActivitee_Click(object sender, RoutedEventArgs e)
         {
             ContentDialog dialog = new ContentDialog

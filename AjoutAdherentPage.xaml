@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="NomDuProjetBdProg.AjoutAdherentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:NomDuProjetBdProg"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid>
+        <ScrollViewer>
+            <Grid
+                MaxWidth="750"
+                Padding="30"
+                HorizontalAlignment="Center"
+                RowSpacing="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    Margin="0,0,0,10"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    Text="Ajouter un adhérent" />
+                <StackPanel Grid.Row="1" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Numéro d'identité" />
+                    <TextBox x:Name="txtNumeroId" PlaceholderText="Ex : AB123456" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Nom" />
+                    <TextBox x:Name="txtNom" PlaceholderText="Ex : Tremblay" />
+                </StackPanel>
+                <StackPanel Grid.Row="3" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Prénom" />
+                    <TextBox x:Name="txtPrenom" PlaceholderText="Ex : Jean" />
+                </StackPanel>
+                <StackPanel Grid.Row="4" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Adresse" />
+                    <TextBox x:Name="txtAdresse" PlaceholderText="Ex : 123 rue Principale, Trois-Rivières" />
+                </StackPanel>
+                <StackPanel Grid.Row="5" Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Date de naissance" />
+                    <DatePicker
+                        x:Name="dpDateNaissance"
+                        HorizontalAlignment="Stretch"
+                        PlaceholderText="Sélectionner une date" />
+                </StackPanel>
+                <StackPanel Grid.Row="6" Spacing="6">
+                    <CheckBox
+                        x:Name="chkAdmin"
+                        Content="Administrateur"
+                        IsChecked="False" />
+                </StackPanel>
+                <TextBlock
+                    x:Name="txtErrorMessage"
+                    Grid.Row="7"
+                    Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="btnAjouterAdherent"
+                    Grid.Row="8"
+                    Padding="12"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Background="{ThemeResource AccentFillColorDefaultBrush}"
+                    Click="btnAjouterAdherent_Click"
+                    Content="Ajouter l'adhérent"
+                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>
