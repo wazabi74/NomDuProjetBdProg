@@ -32,9 +32,18 @@ namespace NomDuProjetBdProg
         }
         private async void Page_Loaded()
         {
-            await SingletonCentreDeLoisire.getInstance().chargerSeances();
-            await SingletonCentreDeLoisire.getInstance().chargerParticipations();
-            await SingletonCentreDeLoisire.getInstance().chargerActivites();
+            try
+            {
+                txtErreur.Text = "";
+                await SingletonCentreDeLoisire.getInstance().chargerSeances();
+                await SingletonCentreDeLoisire.getInstance().chargerParticipations();
+                await SingletonCentreDeLoisire.getInstance().chargerActivites();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur de chargement : " + ex.Message;
+            }
         }
 
         private void btnSeances_Click(object sender, RoutedEventArgs e)

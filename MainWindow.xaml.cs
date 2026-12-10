@@ -6,9 +6,11 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using MySqlX.XDevAPI;
+using Org.BouncyCastle.Crypto;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -97,14 +99,81 @@ namespace NomDuProjetBdProg
         }
 
         //Exportations
-        private void ExporterListAdherents_Click(object sender, RoutedEventArgs e)
+        private async void ExporterListAdherents_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType == typeof(PageAdherent))
+            {
+                var picker = new Windows.Storage.Pickers.FileSavePicker();
+                var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+                WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+                picker.SuggestedFileName = "listDesOrdinateurs";
+                picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+                Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
+                if (monFichier != null)
+                {
+                    List<Adherent> listExport = new List<Adherent>();
+                    foreach (Adherent adherent in SingletonCentreDeLoisire.getInstance().ListeAdherents)
+                    {
+                        listExport.Add(adherent);
+                    }
+                    List<string> lignesCSV = new List<string>();
+                    lignesCSV.Add("Id_ad, Numero_id, Nom, Prenom, Adresse, DateNaissance, Age");
+                    foreach (Adherent adherent in listExport)
+                    {
+                        string ligne = string.Join(",",
+                            adherent.Id_ad,
+                            adherent.Numero_id,
+                            adherent.Nom,
+                            adherent.Prenom,
+                            adherent.Adresse,
+                            adherent.DateNaissance,
+                            adherent.Age
+                        );
+                        lignesCSV.Add(ligne);
+                    }
+                }
+            }
         }
 
-        private void ExporterListActivitees_Click(object sender, RoutedEventArgs e)
+        private async void ExporterListActivitees_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType == typeof(ActiviteesPage))
+            {
+                var picker = new Windows.Storage.Pickers.FileSavePicker();
+                var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+                WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+                picker.SuggestedFileName = "listDesOrdinateurs";
+                picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+                Windows.Storage.StorageFile monFichier = await picker.PickSaveFileAsync();
+                if (monFichier != null)
+                {
+                    List<Activite> listExport = new List<Activite>();
+                    foreach (Activite activite in SingletonCentreDeLoisire.getInstance().ListeActivites)
+                    {
+                        listExport.Add(activite);
+                    }
+                    List<string> lignesCSV = new List<string>();
+                    lignesCSV.Add("Id_ac, Nom, Details, Image, MoyenneAppreciation, NombreEvaluations, Type, Cout_organisation_client, Prix_vente_participation, Capacite_par_defaut, Lieu_par_defaut, Seances");
+                    foreach (Activite activite in listExport)
+                    {
+                        string ligne = string.Join(",",
+                            activite.Id_ac,
+                            activite.Nom,
+                            activite.Details,
+                            activite.Image,
+                            activite.MoyenneAppreciation,
+                            activite.NombreEvaluations,
+                            activite.Type,
+                            activite.Cout_organisation_client,
+                            activite.Prix_vente_participation,
+                            activite.Capacite_par_defaut,
+                            activite.Lieu_par_defaut,
+                            activite.Seances
+                        );
+                        lignesCSV.Add(ligne);
+                    }
+                }
+            } 
         }
 
         private void PageAjoutAdministrateur_Click(object sender, RoutedEventArgs e)

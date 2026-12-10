@@ -79,9 +79,17 @@ namespace NomDuProjetBdProg
                 Prix_vente_participation = (decimal)numPrixVente.Value,
                 Capacite_par_defaut = (int)numCapacite.Value
             };
-            await SingletonCentreDeLoisire.getInstance().modifierActivite(activiteModifiee);
-            txtErreur.Foreground = new SolidColorBrush(Colors.Green);
-            txtErreur.Text = "L'activité a été modifiée avec succès !";
+            try
+            {
+                await SingletonCentreDeLoisire.getInstance().modifierActivite(activiteModifiee);
+                txtErreur.Foreground = new SolidColorBrush(Colors.Green);
+                txtErreur.Text = "L'activité a été modifiée avec succès !";
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur lors de la modification : " + ex.Message;
+            }
         }
     }
 }
