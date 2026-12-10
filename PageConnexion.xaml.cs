@@ -40,14 +40,12 @@ namespace NomDuProjetBdProg
 
         private void btnSoumettre_Click(object sender, RoutedEventArgs e)
         {
+            Boolean numeroValide = false;
             Boolean mdpValide = false;
 
+            // check le numero
 
-
-
-
-            // check le numero, si ok passe à la suite
-            if (tbxNumeroMembre.Text == "invalide")
+            if (!numeroValide)
             {
                 txtErreurNumeroMembre.Visibility = Visibility.Visible;
                 txtErreurNumeroMembre.Text = "Le numéro entré est invalide.";
@@ -57,6 +55,7 @@ namespace NomDuProjetBdProg
                 txtErreurNumeroMembre.Visibility = Visibility.Visible;
                 txtErreurNumeroMembre.Text = "Aucun numéro n'a été entré.";
             }
+
             if (cbxMotDePasse.IsChecked == true)
             {
 
@@ -81,6 +80,11 @@ namespace NomDuProjetBdProg
             else
             {
                 mdpValide = true;
+            }
+
+            if (mdpValide && numeroValide)
+            {
+                
             }
         }
     }

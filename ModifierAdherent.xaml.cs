@@ -26,5 +26,6 @@ public sealed partial class ModifierAdherent : Page
     public ModifierAdherent()
     {
         InitializeComponent();
+        cmbAdherent.ItemsSource = SingletonCentreDeLoisire.getInstance().ListeAdherents;
     }
 }
