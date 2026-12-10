@@ -84,7 +84,7 @@ namespace NomDuProjetBdProg
                     COALESCE(AVG(p.appreciation), 0) AS moyenne,
                     COUNT(p.appreciation) AS nombreEvaluations
                 FROM Activite a
-                LEFT JOIN Seance s ON s.id_activity = a.id_ac
+                LEFT JOIN Seance s ON s.id_activite = a.id_ac
                 LEFT JOIN Participation p ON p.id_seance = s.id_se
                 GROUP BY
                     a.id_ac,

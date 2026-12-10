@@ -48,6 +48,10 @@
                     x:Name="PageAdherent"
                     Click="PageAdherent_Click"
                     Text="Liste des adhérents" />
+                <MenuFlyoutItem
+                    x:Name="PageAjoutAdministrateur"
+                    Click="PageAjoutAdministrateur_Click"
+                    Text="Ajouter un administrateur" />
 
                 <MenuFlyoutSeparator />
 

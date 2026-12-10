@@ -8,7 +8,19 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-
-    </Grid>
+    <StackPanel>
+        <TextBlock Text="Numero de Membre (ex: AB-1234-567)"/>
+        <TextBox x:Name="tbxNumeroMembre"/>
+        <Grid ColumnDefinitions="auto,*">
+        <CheckBox x:Name="cbxMotDePasse" Checked="cbxMotDePasse_Checked" Unchecked="cbxMotDePasse_Unchecked"/>
+        <TextBlock Text="Connexion avec permissions" Grid.Column="1"/>
+        </Grid>
+        
+        <!-- POV: un arnaqueur: -->
+        <StackPanel x:Name="stpMotDePasse" >
+            <TextBlock Text="Mot de Passe"/>
+            <TextBox x:Name="tbxMotDePasse"/>
+    </StackPanel>
+    <Button x:Name="btnSoumettre" Click="btnSoumettre_Click">Connexion</Button>
+    </StackPanel>
 </Page>

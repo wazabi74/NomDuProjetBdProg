@@ -27,5 +27,61 @@ namespace NomDuProjetBdProg
         {
             InitializeComponent();
         }
+
+        private void cbxMotDePasse_Checked(object sender, RoutedEventArgs e)
+        {
+            stpMotDePasse.Visibility = Visibility.Visible;
+        }
+
+        private void cbxMotDePasse_Unchecked(object sender, RoutedEventArgs e)
+        {
+            stpMotDePasse.Visibility = Visibility.Collapsed;
+        }
+
+        private void btnSoumettre_Click(object sender, RoutedEventArgs e)
+        {
+            Boolean mdpValide = false;
+
+
+
+
+
+            // check le numero, si ok passe à la suite
+            if (tbxNumeroMembre.Text == "invalide")
+            {
+                txtErreurNumeroMembre.Visibility = Visibility.Visible;
+                txtErreurNumeroMembre.Text = "Le numéro entré est invalide.";
+            }
+            if (tbxNumeroMembre.Text == "")
+            {
+                txtErreurNumeroMembre.Visibility = Visibility.Visible;
+                txtErreurNumeroMembre.Text = "Aucun numéro n'a été entré.";
+            }
+            if (cbxMotDePasse.IsChecked == true)
+            {
+
+                // check le mdp
+                if (tbxMotDePasse.Text == "")
+                {
+                    txtErreurMotDePasse.Visibility = Visibility.Visible;
+                    txtErreurMotDePasse.Text = "Mot de passe ne peut être vide.";
+                }
+                else
+                {
+                    mdpValide = true;
+                }
+
+                if (tbxMotDePasse.Text == "")
+                {
+                    txtErreurMotDePasse.Visibility = Visibility.Visible;
+                    txtErreurMotDePasse.Text = "Mot de passe ne peut être vide.";
+                }
+
+            }
+            else
+            {
+                mdpValide = true;
+            }
+        }
     }
 }
