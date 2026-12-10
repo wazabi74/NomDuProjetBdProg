@@ -11,16 +11,19 @@
     <StackPanel>
         <TextBlock Text="Numero de Membre (ex: AB-1234-567)"/>
         <TextBox x:Name="tbxNumeroMembre"/>
+        <TextBlock x:Name="txtErreurNumeroMembre" Visibility="Collapsed" Foreground="Red"/>
         <Grid ColumnDefinitions="auto,*">
         <CheckBox x:Name="cbxMotDePasse" Checked="cbxMotDePasse_Checked" Unchecked="cbxMotDePasse_Unchecked"/>
         <TextBlock Text="Connexion avec permissions" Grid.Column="1"/>
         </Grid>
         
         <!-- POV: un arnaqueur: -->
-        <StackPanel x:Name="stpMotDePasse" >
+        <StackPanel x:Name="stpMotDePasse" Visibility="Collapsed" >
             <TextBlock Text="Mot de Passe"/>
             <TextBox x:Name="tbxMotDePasse"/>
-    </StackPanel>
+            <TextBlock x:Name="txtErreurMotDePasse" Visibility="Collapsed" Foreground="Red"/>
+        </StackPanel>
+   
     <Button x:Name="btnSoumettre" Click="btnSoumettre_Click">Connexion</Button>
     </StackPanel>
 </Page>
