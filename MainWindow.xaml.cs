@@ -28,6 +28,7 @@ namespace NomDuProjetBdProg
         public MainWindow()
         {
             InitializeComponent();
+            MainFrameCentreDeLoisire.Navigate(typeof(ActiviteesPubliquePage));
         }
 
         //Connexion et Déconexion
@@ -89,7 +90,10 @@ namespace NomDuProjetBdProg
         //Adhérents
         private void PageAdherent_Click(object sender, RoutedEventArgs e)
         {
-
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(PageAdherent))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(PageAdherent));
+            }
         }
 
         //Exportations
@@ -103,6 +107,12 @@ namespace NomDuProjetBdProg
 
         }
 
-        
+        private void PageAjoutAdministrateur_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrameCentreDeLoisire.CurrentSourcePageType != typeof(TypeActiviteesPage))
+            {
+                MainFrameCentreDeLoisire.Navigate(typeof(TypeActiviteesPage));
+            }
+        }
     }
 }
