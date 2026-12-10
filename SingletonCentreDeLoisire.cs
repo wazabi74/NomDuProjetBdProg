@@ -127,7 +127,7 @@ namespace NomDuProjetBdProg
 
                 foreach (Seance seance in listeSeances)
                 {
-                    if (seance.Id_activity == activite.Id_ac)
+                    if (seance.Id_activite == activite.Id_ac)
                     {
                         activite.Seances.Add(seance);
                     }
@@ -212,12 +212,12 @@ namespace NomDuProjetBdProg
             while (await r.ReadAsync())
             {
                 int id_se = r.GetInt32("id_se");
-                int id_activity = r.GetInt32("id_activity");
+                int id_activite = r.GetInt32("id_activite");
                 string lieu = r.GetString("lieu");
                 DateTime datetime_start = r.GetDateTime("datetime_start");
                 DateTime datetime_end = r.GetDateTime("datetime_end");
                 int capacite = r.GetInt32("capacite");
-                Seance seance = new Seance { Id_se = id_se, Id_activity = id_activity, Lieu = lieu, Datetime_start = datetime_start, Datetime_end = datetime_end, Capacite = capacite };
+                Seance seance = new Seance { Id_se = id_se, Id_activite = id_activite, Lieu = lieu, Datetime_start = datetime_start, Datetime_end = datetime_end, Capacite = capacite };
                 tempListe.Add(seance);
             }
             listeSeances.Clear();
@@ -319,7 +319,7 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "insert into typeactivite(nom) values(@nom)";
+            commande.CommandText = "insert into TypeActivite(nom) values(@nom)";
             commande.Parameters.AddWithValue("@nom", Nom);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
@@ -338,7 +338,7 @@ namespace NomDuProjetBdProg
             commande.CommandText = "insert into Activite(id_ac, nom, details, type, cout_organisation_client, prix_vente_participation, capacite_par_defaut, lieu_par_defaut) values(null, @nom, @details, @type, @cout_organisation_client, @prix_vente_participation, @capacite_par_defaut, @lieu_par_defaut)";
             commande.Parameters.AddWithValue("@nom", Nom);
             commande.Parameters.AddWithValue("@details", Details);
-            commande.Parameters.AddWithValue("@type", Type);
+            commande.Parameters.AddWithValue("@type", Type.Nom);
             commande.Parameters.AddWithValue("@image", Image);
             commande.Parameters.AddWithValue("@cout_organisation_client", Cout_organisation_client);
             commande.Parameters.AddWithValue("@prix_vente_participation", Prix_vente_participation);
@@ -354,7 +354,7 @@ namespace NomDuProjetBdProg
             }
         }
         //ajoute un Adherent dans la liste
-        public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance)
+        public async Task ajouterAdherent(string Numero_id, string Nom, string Prenom, string Adresse, DateTime DateNaissance, bool Admin)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
@@ -365,7 +365,7 @@ namespace NomDuProjetBdProg
             commande.Parameters.AddWithValue("@prenom", Prenom);
             commande.Parameters.AddWithValue("@adresse", Adresse);
             commande.Parameters.AddWithValue("@dateNaissance", DateNaissance);
-            commande.Parameters.AddWithValue("@admin", false);
+            commande.Parameters.AddWithValue("@admin", Admin);
             await con.OpenAsync();
             int i = await commande.ExecuteNonQueryAsync();
             if (i > 0)
@@ -376,13 +376,13 @@ namespace NomDuProjetBdProg
             }
         }
         //ajoute une Seance dans la liste
-        public async Task ajouterSeance(int  Id_activity, string Lieu, DateTime Datetime_start, DateTime Datetime_end, int Capacite)
+        public async Task ajouterSeance(int  Id_activite, string Lieu, DateTime Datetime_start, DateTime Datetime_end, int Capacite)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "insert into Seance(id_se, id_activity, lieu, datetime_start, datetime_end, capacite) values(null, @id_activity, @lieu, @datetime_start, @datetime_end, @capacite)";
-            commande.Parameters.AddWithValue("@id_activity", Id_activity);
+            commande.CommandText = "insert into Seance(id_se, id_activite, lieu, datetime_start, datetime_end, capacite) values(null, @id_activite, @lieu, @datetime_start, @datetime_end, @capacite)";
+            commande.Parameters.AddWithValue("@id_activite", Id_activite);
             commande.Parameters.AddWithValue("@lieu", Lieu);
             commande.Parameters.AddWithValue("@datetime_start", Datetime_start);
             commande.Parameters.AddWithValue("@datetime_end", Datetime_end);
@@ -392,7 +392,7 @@ namespace NomDuProjetBdProg
             if (i > 0)
             {
                 int Id_se = Convert.ToInt32(commande.LastInsertedId);
-                Seance seance = new Seance { Id_se = Id_se, Id_activity = Id_activity, Lieu = Lieu, Datetime_start = Datetime_start, Datetime_end = Datetime_end, Capacite = Capacite };
+                Seance seance = new Seance { Id_se = Id_se, Id_activite = Id_activite, Lieu = Lieu, Datetime_start = Datetime_start, Datetime_end = Datetime_end, Capacite = Capacite };
                 listeSeances.Add(seance);
             }
         }
@@ -489,7 +489,7 @@ namespace NomDuProjetBdProg
                 if (changeAdherent != null)
                 {
                     int index = listeAdherents.IndexOf(changeAdherent);
-                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id };
+                    listeAdherents[index] = new Adherent { Id_ad = newAdherent.Id_ad, Nom = newAdherent.Nom, Prenom = newAdherent.Prenom, Adresse = newAdherent.Adresse, DateNaissance = newAdherent.DateNaissance, Numero_id = newAdherent.Numero_id, Admin = newAdherent.Admin };
                 }
             }
         }
@@ -520,9 +520,9 @@ namespace NomDuProjetBdProg
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "update Seance set id_activity = @id_activity, lieu = @lieu, datetime_start = @datetime_start, datetime_end = @datetime_end, capacite = @capacite where id_se = @id_se";
+            commande.CommandText = "update Seance set id_activite = @id_activite, lieu = @lieu, datetime_start = @datetime_start, datetime_end = @datetime_end, capacite = @capacite where id_se = @id_se";
             commande.Parameters.AddWithValue("@id_se", newseance.Id_se);
-            commande.Parameters.AddWithValue("@id_activity", newseance.Id_activity);
+            commande.Parameters.AddWithValue("@id_activite", newseance.Id_activite);
             commande.Parameters.AddWithValue("@lieu", newseance.Lieu);
             commande.Parameters.AddWithValue("@datetime_start", newseance.Datetime_start);
             commande.Parameters.AddWithValue("@datetime_end", newseance.Datetime_end);
@@ -535,7 +535,7 @@ namespace NomDuProjetBdProg
                 if (changeSeance != null)
                 {
                     int index = listeSeances.IndexOf(changeSeance);
-                    listeSeances[index] = new Seance { Id_se = newseance.Id_se, Id_activity = newseance.Id_activity, Lieu = newseance.Lieu, Datetime_start = newseance.Datetime_start, Datetime_end = newseance.Datetime_end, Capacite = newseance.Capacite };
+                    listeSeances[index] = new Seance { Id_se = newseance.Id_se, Id_activite = newseance.Id_activite, Lieu = newseance.Lieu, Datetime_start = newseance.Datetime_start, Datetime_end = newseance.Datetime_end, Capacite = newseance.Capacite };
                 }
             }
         }
@@ -697,14 +697,14 @@ namespace NomDuProjetBdProg
                 listeActivites.Add(activite);
             }
         }
-        //search bar pour les Adherents par nom
-        public async Task rechercheAdherentsParNom(string recherche)
+        //search bar pour les Adherents par numero_id
+        public async Task rechercheAdherentsParNumero_id(string recherche)
         {
             List<Adherent> tempListe = new List<Adherent>();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "SELECT * FROM adherent WHERE nom LIKE @recherche";
+            commande.CommandText = "SELECT * FROM adherent WHERE numero_id LIKE @recherche";
             commande.Parameters.AddWithValue("@recherche", $"%{recherche}%");
             await con.OpenAsync();
             using var r = await commande.ExecuteReaderAsync();
@@ -732,7 +732,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activity = r.GetInt32("id_activity"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
+                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activite = r.GetInt32("id_activite"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
                 tempListe.Add(seance);
             }
             listeSeances.Clear();
@@ -754,7 +754,7 @@ namespace NomDuProjetBdProg
             using var r = await commande.ExecuteReaderAsync();
             while (await r.ReadAsync())
             {
-                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activity = r.GetInt32("id_activity"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
+                Seance seance = new Seance { Id_se = r.GetInt32("id_se"), Id_activite = r.GetInt32("id_activite"), Lieu = r.GetString("lieu"), Datetime_start = r.GetDateTime("datetime_start"), Datetime_end = r.GetDateTime("datetime_end"), Capacite = r.GetInt32("capacite") };
                 tempListe.Add(seance);
             }
             listeSeances.Clear();
