@@ -37,8 +37,16 @@ namespace NomDuProjetBdProg
 
         private async void Page_Loaded()
         {
-            await SingletonCentreDeLoisire.getInstance().chargerActivitesPourSeance();
-            cmbActivite.ItemsSource = await SingletonCentreDeLoisire.getInstance().chargerActivitesPourSeance();
+            try
+            {
+                txtErreur.Text = "";
+                cmbActivite.ItemsSource = await SingletonCentreDeLoisire.getInstance().chargerActivitesPourSeance();
+            }
+            catch (Exception ex)
+            {
+                txtErreur.Foreground = new SolidColorBrush(Colors.Red);
+                txtErreur.Text = "Erreur de chargement des activités : " + ex.Message;
+            }
         }
 
         private async void btnAjouterSeance_Click(object sender, RoutedEventArgs e)
